@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0B1F44">
-  <meta name="description" content="A01743998: una solución para estimar el consumo eléctrico, dimensionar sistemas fotovoltaicos y preparar propuestas técnico-comerciales.">
-  <meta property="og:title" content="A01743998">
+  <meta name="description" content="Go Solar (A01743998): una solución para estimar el consumo eléctrico, dimensionar sistemas fotovoltaicos y preparar propuestas técnico-comerciales.">
+  <meta property="og:title" content="Go Solar · A01743998">
   <meta property="og:description" content="De consumo eléctrico a propuesta fotovoltaica: modelar, dimensionar, seleccionar y cotizar.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <title>A01743998 — De consumo a propuesta solar</title>
+  <title>Go Solar · A01743998 — De consumo a propuesta solar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <style>
     /* ===== Simulador dentro de la misma página ===== */
@@ -152,7 +155,10 @@
     .cot-spec dt { color: var(--muted); } .cot-spec dd { margin: 0; color: var(--navy); font-weight: 750; text-align: right; font-variant-numeric: tabular-nums; }
     .cot-notes { margin-top: 22px; display: grid; gap: 6px; color: #5F6F88; font-size: .74rem; line-height: 1.5; }
     .cot-notes p { margin: 0; } .cot-notes b { color: var(--navy); }
-    .cot-actions-res { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .cot-actions-res { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; align-items: flex-end; }
+    .cot-client { display: grid; gap: 5px; font-size: .74rem; font-weight: 750; color: #3E4D66; margin-left: auto; }
+    .cot-client input { font: inherit; font-size: .9rem; font-weight: 650; color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; min-width: 240px; }
+    .cot-client input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
     .cot-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 20px; background: #fff; border-top: 1px solid var(--line); }
     .cot-foot-info { color: var(--muted); font-size: .8rem; text-align: center; flex: 1; }
     .cot-btn { font: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; border: 0; background: var(--pink); color: var(--navy); border-radius: 999px; padding: 11px 20px; transition: transform .15s, box-shadow .15s; }
@@ -173,15 +179,159 @@
       .cot-wrap { width: calc(100% - 28px); padding-top: 22px; }
     }
     @media print {
-      body > *:not(#cot-overlay) { display: none !important; }
-      #cot-overlay { position: static; display: block !important; }
-      #cot-overlay .sim-ov-backdrop, #cot-overlay .sim-ov-bar, .cot-foot, .cot-actions-res { display: none !important; }
-      .sim-ov-panel { position: static; width: 100%; height: auto; box-shadow: none; opacity: 1 !important; transform: none !important; }
-      .sim-ov-scroll { overflow: visible; }
-      .cot-step { display: none !important; } .cot-step[data-step="4"] { display: block !important; }
-      .cot-res { grid-template-columns: 1fr 1fr; }
-      .cot-prod, .cot-card { break-inside: avoid; box-shadow: none; }
+      body.cot-printing > *:not(#cot-overlay) { display: none !important; }
+      body.cot-printing #cot-overlay { position: static; display: block !important; }
+      body.cot-printing #cot-overlay .sim-ov-backdrop, body.cot-printing #cot-overlay .sim-ov-bar, body.cot-printing .cot-foot, body.cot-printing .cot-actions-res { display: none !important; }
+      body.cot-printing .sim-ov-panel { position: static; width: 100%; height: auto; box-shadow: none; opacity: 1 !important; transform: none !important; }
+      body.cot-printing .sim-ov-scroll { overflow: visible; }
+      body.cot-printing .cot-step { display: none !important; } body.cot-printing .cot-step[data-step="4"] { display: block !important; }
+      body.cot-printing .cot-res { grid-template-columns: 1fr 1fr; }
+      body.cot-printing .cot-prod, body.cot-printing .cot-card { break-inside: avoid; box-shadow: none; }
     }
+    .cot-price-hint { color: var(--muted); font-size: .72rem; font-weight: 600; }
+    .cot-input input:disabled { color: #9AA6B8; }
+    .cot-spec a { color: var(--blue); }
+    /* ===== Caso de estudio: aula ===== */
+    .au-panel { background: var(--soft); }
+    .au-bar-actions { display: flex; align-items: center; gap: 10px; }
+    .au-report-btn { font: inherit; font-size: .85rem; font-weight: 800; cursor: pointer; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 8px 15px; display: inline-flex; align-items: center; gap: 8px; }
+    .au-report-btn:hover { background: rgba(255,255,255,.18); }
+    .au-wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 40px; }
+    .au-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 18px; }
+    .au-intro h2 { margin: 6px 0; color: var(--navy); font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: -.04em; }
+    .au-intro p { margin: 0; color: var(--muted); max-width: 720px; }
+    .au-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .au-tabs { display: flex; gap: 6px; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 6px; margin-bottom: 16px; position: sticky; top: 0; z-index: 2; }
+    .au-tabs button { font: inherit; font-size: .86rem; font-weight: 750; color: #50617B; background: none; border: 0; border-radius: 11px; padding: 9px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .au-tabs button b { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; background: var(--soft); font-size: .72rem; }
+    .au-tabs button[aria-selected="true"] { background: var(--navy); color: #fff; }
+    .au-tabs button[aria-selected="true"] b { background: var(--pink); color: var(--navy); }
+    .au-tab { display: none; padding: 0; animation: cotIn .3s ease; }
+    .au-tab .au-svg { max-height: 330px; }
+    .au-tab.is-on { display: block; }
+    .au-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-top: 16px; }
+    .au-tab > .au-grid2:first-child { margin-top: 0; }
+    .au-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .au-card-head h3, .au-h3 { margin: 0 0 12px; color: var(--navy); font-size: 1rem; letter-spacing: -.02em; }
+    .au-card-head h3 { margin: 0; }
+    .au-mt { margin-top: 16px; }
+    .au-note { margin: 10px 0 0 !important; }
+    .au-table-wrap { overflow-x: auto; }
+    .au-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+    .au-table th { text-align: left; color: #718098; font-size: .66rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 850; padding: 8px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .au-table td { padding: 6px 8px; border-bottom: 1px solid #EEF1F6; color: #2C3B55; vertical-align: middle; }
+    .au-table td small { display: block; color: var(--muted); font-size: .72rem; }
+    .au-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .au-table .c { text-align: center; }
+    .au-table tfoot td { font-weight: 800; color: var(--navy); border-top: 2px solid var(--navy); border-bottom: 0; padding-top: 10px; }
+    .au-table input[type=text], .au-table input[type=number] { width: 100%; min-width: 64px; font: inherit; font-size: .84rem; font-weight: 650; color: var(--navy); background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+    .au-table input[type=text] { min-width: 220px; }
+    .au-table input:focus { outline: 2px solid var(--blue); outline-offset: 0; background: #fff; }
+    .au-table input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--pink); }
+    .au-del { border: 0; background: none; color: #B4173C; font-weight: 900; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
+    .au-del:hover { background: #FFE0E6; }
+    .au-check { display: flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 700; color: #3E4D66; margin-top: -4px; }
+    .au-check input { width: 17px; height: 17px; accent-color: var(--pink); }
+    .cot-input input:disabled { color: #8793A5; }
+    .au-svg { width: 100%; height: auto; display: block; font-family: Inter, system-ui, sans-serif; }
+    .au-dl { margin-top: 0; }
+    .au-lead { color: var(--muted); font-size: .85rem; margin: 0 0 12px; }
+    .au-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .au-checks li { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 9px 11px; border-radius: 12px; background: var(--soft); font-size: .8rem; }
+    .au-checks .ic { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: .78rem; }
+    .au-checks .ok .ic { background: #E1F5EC; color: #146C4B; }
+    .au-checks .warn .ic { background: #FFF0D1; color: #8A5A00; }
+    .au-checks .bad .ic { background: #FFE0E6; color: #B4173C; }
+    .au-checks b { color: var(--navy); display: block; }
+    .au-checks small { color: var(--muted); }
+    .au-checks .val { font-weight: 800; color: var(--navy); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .au-big { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .au-big div { background: var(--navy); border-radius: 14px; padding: 14px; }
+    .au-big span { display: block; color: #BFCBE0; font-size: .72rem; font-weight: 700; }
+    .au-big b { color: var(--pink); font-size: 1.35rem; letter-spacing: -.03em; }
+    .au-budget td b { color: var(--navy); }
+    .au-cat a { color: var(--blue); font-weight: 750; }
+    .au-pill { background: var(--pink); color: var(--navy); font-size: .62rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
+    @media (max-width: 900px) { .au-grid2, .au-kpis { grid-template-columns: 1fr 1fr; } .au-grid2 { grid-template-columns: 1fr; } .au-intro { flex-direction: column; align-items: flex-start; } .au-report-btn { font-size: 0; gap: 0; padding: 8px; } }
+
+    /* ===== Reporte técnico-comercial ===== */
+    #rep-overlay { z-index: 70; }
+    .rep-panel { background: #DDE3EC; }
+    .rep-scroll { padding: 26px 0 40px; }
+    #gs-report { display: grid; justify-items: center; gap: 22px; }
+    .rp-page { width: 816px; height: 1056px; background: #fff; box-shadow: 0 14px 40px rgba(3,10,25,.22); position: relative; display: flex; flex-direction: column; overflow: hidden; color: #1C2A44; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 11.5px; line-height: 1.5; }
+    .rp-h { display: flex; justify-content: space-between; align-items: center; padding: 26px 48px 14px; border-bottom: 3px solid var(--pink); }
+    .rp-h > span { color: #65738B; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .rp-brand { display: flex; align-items: center; gap: 10px; }
+    .rp-brand img { width: 44px; height: auto; }
+    .rp-brand b { display: block; color: var(--navy); font-size: 17px; letter-spacing: -.03em; line-height: 1; }
+    .rp-brand small { color: #65738B; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+    .rp-body { flex: 1; padding: 20px 48px 10px; overflow: hidden; }
+    .rp-body .au-svg { max-height: 300px; }
+    .rp-title { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; color: var(--navy); font-size: 22px; letter-spacing: -.035em; }
+    .rp-title span { background: var(--navy); color: var(--pink); font-size: 13px; padding: 4px 8px; border-radius: 8px; }
+    .rp-body h3 { margin: 16px 0 8px; color: var(--navy); font-size: 13.5px; letter-spacing: -.01em; }
+    .rp-body p { margin: 0 0 8px; }
+    .rp-lead { font-size: 13px; line-height: 1.6; }
+    .rp-f { display: flex; justify-content: space-between; padding: 10px 48px 18px; color: #8793A5; font-size: 9.5px; border-top: 1px solid #E5EAF2; }
+    .rp-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+    .rp-kpis3 { grid-template-columns: repeat(3, 1fr); }
+    .rp-kpis div { background: #F6F8FC; border: 1px solid #E5EAF2; border-left: 4px solid var(--pink); border-radius: 8px; padding: 8px 10px; }
+    .rp-kpis span { display: block; color: #65738B; font-size: 9.5px; font-weight: 700; }
+    .rp-kpis b { color: var(--navy); font-size: 15px; letter-spacing: -.02em; }
+    .rp-list { margin: 0; padding-left: 18px; } .rp-list li { margin-bottom: 5px; }
+    .rp-small { font-size: 10.5px; }
+    .rp-note { color: #50617B; font-size: 10.5px; margin-top: 6px !important; }
+    .rp-callout { margin-top: 14px; padding: 10px 14px; border-radius: 10px; font-weight: 700; }
+    .rp-callout.ok { background: #E1F5EC; color: #146C4B; } .rp-callout.bad { background: #FFE0E6; color: #B4173C; }
+    .rp-table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin: 4px 0 6px; }
+    .rp-table th { background: var(--navy); color: #fff; text-align: left; padding: 6px 8px; font-size: 9.5px; letter-spacing: .04em; }
+    .rp-table td { padding: 5px 8px; border-bottom: 1px solid #E5EAF2; vertical-align: top; }
+    .rp-table tbody tr:nth-child(even) td { background: #FAFBFD; }
+    .rp-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .rp-table tfoot td { font-weight: 800; color: var(--navy); border-top: 2px solid var(--navy); background: #FFF0F7; }
+    .rp-table small { color: #65738B; }
+    .rp-kv td:first-child { color: #3E4D66; } .rp-kv td:last-child { font-weight: 700; color: var(--navy); white-space: nowrap; }
+    .rp-checks .st { width: 22px; font-weight: 900; text-align: center; }
+    .rp-checks td { padding: 2.5px 8px; font-size: 10px; line-height: 1.35; } .rp-checks small { font-size: 8.8px; }
+    .rp-checks .ok .st { color: #146C4B; } .rp-checks .warn .st { color: #8A5A00; } .rp-checks .bad .st { color: #B4173C; }
+    .rp-refs { margin: 0; padding-left: 18px; font-size: 10px; word-break: break-all; } .rp-refs li { margin-bottom: 4px; }
+    .rp-page .au-table { font-size: 9.5px; } .rp-page .au-table th { font-size: 8.5px; padding: 5px; } .rp-page .au-table td { padding: 4px 5px; } .rp-page .au-cat a { word-break: break-all; }
+    .rp-layout-wrap { max-width: 520px; margin: 0 auto; } .rp-layout { max-height: 380px; }
+    .rp-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 18px; }
+    .rp-sign div { border-top: 1.5px solid var(--navy); padding-top: 6px; }
+    .rp-sign b { display: block; color: var(--navy); } .rp-sign span { color: #65738B; font-size: 10px; }
+    .rp-cover { background: linear-gradient(160deg, var(--navy) 0%, #10295A 62%, #1A3A78 100%); color: #fff; padding: 56px 60px; }
+    .rp-cover::after { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; right: -200px; top: -180px; background: radial-gradient(circle, rgba(255,79,163,.35), transparent 65%); }
+    .rp-cover-top { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
+    .rp-cover-top img { width: 96px; background: #fff; border-radius: 16px; padding: 8px; }
+    .rp-cover-top b { display: block; font-size: 34px; letter-spacing: -.04em; line-height: 1; }
+    .rp-cover-top small { color: #FFB3D6; font-size: 12px; font-weight: 800; letter-spacing: .2em; }
+    .rp-cover-main { margin-top: auto; position: relative; z-index: 1; }
+    .rp-kicker { color: var(--pink); font-weight: 850; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+    .rp-cover h1 { margin: 10px 0 12px; font-size: 40px; line-height: 1.08; letter-spacing: -.05em; color: #fff; max-width: 600px; }
+    .rp-cover-main p { color: #C7D3E8; font-size: 14px; }
+    .rp-cover-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 26px; }
+    .rp-cover-kpis div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 12px; }
+    .rp-cover-kpis b { display: block; color: var(--pink); font-size: 19px; letter-spacing: -.03em; }
+    .rp-cover-kpis span { color: #BFCBE0; font-size: 10px; }
+    .rp-cover-foot { margin-top: 46px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 18px; position: relative; z-index: 1; }
+    .rp-cover-foot small { display: block; color: var(--pink); font-size: 9.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .rp-cover-foot b { display: block; font-size: 15px; } .rp-cover-foot span { color: #BFCBE0; font-size: 11px; }
+    .rp-cover { display: flex; flex-direction: column; }
+    @media (max-width: 860px) { #gs-report { zoom: .45; } }
+    @media print {
+      @page { size: letter; margin: 0; }
+      body.gs-printing > *:not(#rep-overlay) { display: none !important; }
+      body.gs-printing #rep-overlay { position: static !important; display: block !important; }
+      body.gs-printing #rep-overlay .sim-ov-backdrop, body.gs-printing #rep-overlay .sim-ov-bar { display: none !important; }
+      body.gs-printing .sim-ov-panel { position: static !important; width: auto !important; height: auto !important; box-shadow: none !important; border-radius: 0 !important; opacity: 1 !important; transform: none !important; background: #fff !important; }
+      body.gs-printing .sim-ov-scroll { overflow: visible !important; padding: 0 !important; }
+      body.gs-printing #gs-report { display: block; zoom: 1; }
+      body.gs-printing .rp-page { box-shadow: none; width: 8.5in; height: 11in; break-after: page; page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body.gs-printing .rp-page:last-child { break-after: auto; page-break-after: auto; }
+    }
+    .footer-id { color: inherit; opacity: .8; margin: 2px 0 6px; font-size: .82rem; }
     /* ===== Tarjeta de herramientas del inicio ===== */
     .tools-card { position: relative; width: min(100%, 445px); background: #fff; border: 1px solid #E8EDF5; border-radius: 25px; padding: 22px; box-shadow: var(--shadow); display: grid; gap: 12px; }
     .tools-head { color: #718098; text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; font-weight: 850; padding: 2px 4px 4px; }
@@ -198,15 +348,16 @@
 <body>
   <header class="topbar">
     <div class="container nav">
-      <a class="brand" href="#inicio" aria-label="A01743998, inicio">
+      <a class="brand" href="#inicio" aria-label="Go Solar, inicio">
         <span class="brand-mark"><img src="assets/solarquote-logo.png" alt="" /></span>
-        <span>A01743998</span>
+        <span>Go Solar<small>A01743998</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <nav class="nav-links" id="site-menu" aria-label="Navegación principal">
         <a href="#cotizador" data-open-cot>Cotizador</a>
+        <a href="#aula" data-open-aula>Caso aula</a>
         <a href="#solucion">La solución</a>
         <a href="#proceso">Proceso</a>
         <a href="#ingenieria">Ingeniería</a>
@@ -244,7 +395,12 @@
               <span><strong>Cotizador solar</strong><span class="d">Mide tu techo, marca obstáculos, indica tu consumo y recibe el panel con mejor valor.</span></span>
               <span class="go" aria-hidden="true">→</span>
             </a>
-            <p class="tools-foot">Ambas se abren dentro de esta misma página.</p>
+            <a class="tool" href="#aula" data-open-aula>
+              <span class="tool-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 5l9 5-9 5-9-5Z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/></svg></span>
+              <span><strong>Caso de estudio: aula</strong><span class="d">Inventario de equipos, paneles, inversor, baterías y reporte PDF de la propuesta.</span></span>
+              <span class="go" aria-hidden="true">→</span>
+            </a>
+            <p class="tools-foot">Todas se abren dentro de esta misma página.</p>
           </div>
         </div>
       </div>
@@ -264,6 +420,16 @@
             <li><b>3</b><span><strong>Consumo</strong>En kWh o desde tu recibo CFE.</span></li>
           </ol>
           <a class="button button-primary" href="#cotizador" data-open-cot>Iniciar cotización <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft" id="caso-aula">
+      <div class="container">
+        <div class="case-band">
+          <div><h3>Caso de estudio: un aula escolar lista para demostración.</h3><p>Inventario de equipos con potencias y horarios, paneles en serie y paralelo, verificación del inversor, banco de baterías, presupuesto, recuperación de la inversión y reporte técnico-comercial en PDF con la marca Go Solar.</p>
+          <a class="button button-primary" href="#aula" data-open-aula style="margin-top:14px">Abrir caso de estudio <span aria-hidden="true">→</span></a></div>
+          <span class="case-pill">Caso de estudio · Educación</span>
         </div>
       </div>
     </section>
@@ -346,7 +512,7 @@
     <section class="cta-section">
       <div class="container">
         <div class="cta-panel">
-          <div class="section-kicker">A01743998</div>
+          <div class="section-kicker">Go Solar · A01743998</div>
           <h2>De los datos del cliente a una decisión con fundamentos.</h2>
           <p>Modelar · Dimensionar · Seleccionar · Cotizar · Validar · Convencer</p>
           <a class="button" href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a>
@@ -355,11 +521,170 @@
     </section>
   </main>
 
+  <div class="sim-overlay" id="aula-overlay" hidden>
+    <div class="sim-ov-backdrop" data-close-aula></div>
+    <div class="sim-ov-panel au-panel" role="dialog" aria-modal="true" aria-labelledby="au-title">
+      <div class="sim-ov-bar">
+        <div class="sim-ov-brand"><span class="mini-mark"><img src="assets/solarquote-logo.png" alt="" /></span><span id="au-title">Go Solar · Caso de estudio: aula</span></div>
+        <div class="au-bar-actions">
+          <button class="au-report-btn" type="button" id="au-report"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Generar reporte PDF</button>
+          <button class="sim-ov-close" type="button" data-close-aula aria-label="Cerrar caso de estudio">Cerrar <span aria-hidden="true">✕</span></button>
+        </div>
+      </div>
+      <div class="sim-ov-scroll" id="au-scroll">
+        <div class="au-wrap">
+          <div class="au-intro">
+            <div>
+              <div class="cot-kicker">Caso de estudio</div>
+              <h2>Aula de secundaria en Culiacán, Sinaloa</h2>
+              <p>Aula para 40 alumnos con dos minisplits, iluminación LED, proyector y equipo de cómputo. Todos los datos se pueden modificar y los resultados se actualizan al momento.</p>
+            </div>
+            <button type="button" class="cot-btn cot-btn-ghost" id="au-reset">Restaurar caso original</button>
+          </div>
+
+          <div class="au-kpis" id="au-kpis"></div>
+
+          <nav class="au-tabs" role="tablist" aria-label="Secciones del caso">
+            <button role="tab" aria-selected="true" data-tab="consumo"><b>1</b>Consumo</button>
+            <button role="tab" aria-selected="false" data-tab="paneles"><b>2</b>Paneles</button>
+            <button role="tab" aria-selected="false" data-tab="inversor"><b>3</b>Inversor</button>
+            <button role="tab" aria-selected="false" data-tab="baterias"><b>4</b>Baterías</button>
+            <button role="tab" aria-selected="false" data-tab="economia"><b>5</b>Economía</button>
+            <button role="tab" aria-selected="false" data-tab="catalogo"><b>6</b>Catálogo</button>
+          </nav>
+
+          <!-- 1 · CONSUMO -->
+          <section class="au-tab is-on" data-panel="consumo">
+            <div class="cot-card">
+              <div class="au-card-head"><h3>Inventario de equipos eléctricos</h3><button type="button" class="cot-tool" id="au-add">+ Agregar equipo</button></div>
+              <div class="au-table-wrap">
+                <table class="au-table" id="au-inv">
+                  <thead><tr><th>Equipo</th><th>Cantidad</th><th>Potencia (W)</th><th>Horas/día</th><th>Respaldo</th><th class="num">Demanda (W)</th><th class="num">Energía (kWh/día)</th><th></th></tr></thead>
+                  <tbody></tbody>
+                  <tfoot></tfoot>
+                </table>
+              </div>
+              <p class="cot-hint au-note">Marca «Respaldo» en los equipos que deben seguir funcionando con baterías cuando falle la red.</p>
+            </div>
+            <div class="au-grid2">
+              <div class="cot-card">
+                <h3 class="au-h3">Calendario de uso</h3>
+                <div class="cot-row">
+                  <label class="cot-field"><span class="cot-label">Días de clase al año</span><span class="cot-input"><input type="number" id="au-days" min="100" max="300" step="1" value="190"><em>días</em></span></label>
+                  <label class="cot-field"><span class="cot-label">Ubicación</span><select id="au-city"></select></label>
+                </div>
+              </div>
+              <div class="cot-card"><h3 class="au-h3">Energía por equipo</h3><div id="au-chart-eq"></div></div>
+            </div>
+          </section>
+
+          <!-- 2 · PANELES -->
+          <section class="au-tab" data-panel="paneles">
+            <div class="au-grid2">
+              <div class="cot-card">
+                <h3 class="au-h3">Dimensionamiento</h3>
+                <div class="cot-row">
+                  <label class="cot-field"><span class="cot-label">Módulo fotovoltaico</span><select id="au-mod"></select></label>
+                  <label class="cot-field"><span class="cot-label">Consumo anual a cubrir</span><span class="cot-input"><input type="number" id="au-cov" min="20" max="150" step="5" value="100"><em>%</em></span></label>
+                </div>
+                <div class="cot-row">
+                  <label class="cot-field"><span class="cot-label">Factor de desempeño (PR)</span><span class="cot-input"><input type="number" id="au-pr" min="0.6" max="0.95" step="0.01" value="0.80"></span></label>
+                  <label class="cot-field"><span class="cot-label">Horas solares pico</span><span class="cot-input"><input type="number" id="au-hsp" min="2" max="9" step="0.01" value="6.56"><em>h/día</em></span></label>
+                </div>
+                <h3 class="au-h3">Configuración serie–paralelo</h3>
+                <div class="cot-row">
+                  <label class="cot-field"><span class="cot-label">Módulos en serie por cadena (Ns)</span><span class="cot-input"><input type="number" id="au-ns" min="1" max="20" step="1" value="4"></span></label>
+                  <label class="cot-field"><span class="cot-label">Cadenas en paralelo (Np)</span><span class="cot-input"><input type="number" id="au-np" min="1" max="2" step="1" value="1"></span></label>
+                </div>
+                <label class="au-check"><input type="checkbox" id="au-auto" checked> Calcular la configuración automáticamente</label>
+                <div class="cot-row au-mt">
+                  <label class="cot-field"><span class="cot-label">Temperatura mínima de celda</span><span class="cot-input"><input type="number" id="au-tmin" min="-20" max="30" step="1" value="5"><em>°C</em></span></label>
+                  <label class="cot-field"><span class="cot-label">Temperatura máxima de celda</span><span class="cot-input"><input type="number" id="au-tmax" min="40" max="90" step="1" value="70"><em>°C</em></span></label>
+                </div>
+              </div>
+              <div class="cot-card">
+                <h3 class="au-h3">Arreglo fotovoltaico</h3>
+                <div id="au-array"></div>
+                <div id="au-diagram"></div>
+              </div>
+            </div>
+            <div class="cot-card au-mt"><h3 class="au-h3">Generación mensual contra consumo</h3><div id="au-chart-month"></div></div>
+          </section>
+
+          <!-- 3 · INVERSOR -->
+          <section class="au-tab" data-panel="inversor">
+            <div class="au-grid2">
+              <div class="cot-card"><h3 class="au-h3">Inversor seleccionado</h3><div id="au-inv-spec"></div></div>
+              <div class="cot-card"><h3 class="au-h3">Verificación de compatibilidad eléctrica</h3><ul class="au-checks" id="au-inv-checks"></ul></div>
+            </div>
+          </section>
+
+          <!-- 4 · BATERÍAS -->
+          <section class="au-tab" data-panel="baterias">
+            <div class="au-grid2">
+              <div class="cot-card">
+                <h3 class="au-h3">Banco de baterías</h3>
+                <div class="cot-row">
+                  <label class="cot-field"><span class="cot-label">Respaldo deseado para cargas críticas</span><span class="cot-input"><input type="number" id="au-auth" min="1" max="48" step="0.5" value="6"><em>horas</em></span></label>
+                  <label class="cot-field"><span class="cot-label">Eficiencia del inversor en descarga</span><span class="cot-input"><input type="number" id="au-etab" min="0.8" max="0.99" step="0.01" value="0.95"></span></label>
+                </div>
+                <div id="au-bat-spec"></div>
+              </div>
+              <div class="cot-card"><h3 class="au-h3">Autonomía y verificaciones</h3><div id="au-bat-res"></div><ul class="au-checks" id="au-bat-checks"></ul></div>
+            </div>
+          </section>
+
+          <!-- 5 · ECONOMÍA -->
+          <section class="au-tab" data-panel="economia">
+            <div class="au-grid2">
+              <div class="cot-card">
+                <h3 class="au-h3">Parámetros económicos</h3>
+                <div class="cot-row">
+                  <label class="cot-field"><span class="cot-label">Costo de la electricidad (con IVA)</span><span class="cot-input"><em class="pre">$</em><input type="number" id="au-price" min="0.5" max="15" step="0.01" value="4.00"><em>MXN/kWh</em></span></label>
+                  <label class="cot-field"><span class="cot-label">Incremento anual de la tarifa</span><span class="cot-input"><input type="number" id="au-esc" min="0" max="15" step="0.5" value="0"><em>%</em></span></label>
+                </div>
+                <div class="cot-row">
+                  <label class="cot-field"><span class="cot-label">Estructura, cableado, protecciones e instalación</span><span class="cot-input"><em class="pre">$</em><input type="number" id="au-bos" min="0" max="40000" step="100" value="8000"><em>MXN/kWp</em></span></label>
+                  <label class="cot-field"><span class="cot-label">Degradación anual de los módulos</span><span class="cot-input"><input type="number" id="au-deg" min="0" max="2" step="0.1" value="0.5"><em>%</em></span></label>
+                </div>
+                <h3 class="au-h3">Presupuesto</h3>
+                <div id="au-budget"></div>
+              </div>
+              <div class="cot-card">
+                <h3 class="au-h3">Ahorro y recuperación</h3>
+                <div id="au-econ"></div>
+                <div id="au-chart-cash"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6 · CATÁLOGO -->
+          <section class="au-tab" data-panel="catalogo">
+            <div class="cot-card"><h3 class="au-h3">Componentes comerciales seleccionados</h3><div class="au-table-wrap" id="au-cat"></div></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sim-overlay" id="rep-overlay" hidden>
+    <div class="sim-ov-backdrop" data-close-rep></div>
+    <div class="sim-ov-panel rep-panel" role="dialog" aria-modal="true" aria-labelledby="rep-title">
+      <div class="sim-ov-bar">
+        <div class="sim-ov-brand"><span class="mini-mark"><img src="assets/solarquote-logo.png" alt="" /></span><span id="rep-title">Reporte técnico-comercial</span></div>
+        <div class="au-bar-actions">
+          <button class="au-report-btn" type="button" id="rep-print">Imprimir / Guardar PDF</button>
+          <button class="sim-ov-close" type="button" data-close-rep aria-label="Cerrar reporte">Cerrar <span aria-hidden="true">✕</span></button>
+        </div>
+      </div>
+      <div class="sim-ov-scroll rep-scroll"><div id="gs-report"></div></div>
+    </div>
+  </div>
   <div class="sim-overlay" id="cot-overlay" hidden>
     <div class="sim-ov-backdrop" data-close-cot></div>
     <div class="sim-ov-panel cot-panel" role="dialog" aria-modal="true" aria-labelledby="cot-title">
       <div class="sim-ov-bar">
-        <div class="sim-ov-brand"><span class="mini-mark"><img src="assets/solarquote-logo.png" alt="" /></span><span id="cot-title">Cotizador solar</span></div>
+        <div class="sim-ov-brand"><span class="mini-mark"><img src="assets/solarquote-logo.png" alt="" /></span><span id="cot-title">Go Solar · Cotizador solar</span></div>
         <ol class="cot-steps" aria-label="Pasos">
           <li data-s="1" class="is-on"><span>1</span>Área</li>
           <li data-s="2"><span>2</span>Obstáculos</li>
@@ -490,9 +815,9 @@
 
                 <div class="cot-row">
                   <label class="cot-field"><span class="cot-label">Tarifa CFE (aparece en tu recibo)</span>
-                    <select id="cot-tar"><option value="1F">Tarifa 1F</option><option value="1">Tarifa 1</option><option value="otra">Otra tarifa (1A–1E, DAC)</option></select>
+                    <select id="cot-tar"><option value="1F">Tarifa 1F</option><option value="1">Tarifa 1</option><option value="otra">Capturar costo en MXN/kWh (1A–1E, DAC, comercial)</option></select>
                   </label>
-                  <label class="cot-field" id="cot-price-wrap" hidden><span class="cot-label">Precio promedio por kWh, sin IVA</span><span class="cot-input"><em class="pre">$</em><input type="number" id="cot-price" min="0.3" max="15" step="0.001" value="6.3" inputmode="decimal"><em>/kWh</em></span></label>
+                  <label class="cot-field" id="cot-price-wrap"><span class="cot-label">Costo de la electricidad (sin IVA)</span><span class="cot-input"><em class="pre">$</em><input type="number" id="cot-price" min="0.3" max="15" step="0.001" value="6.3" inputmode="decimal"><em>MXN/kWh</em></span><small class="cot-price-hint" id="cot-price-hint"></small></label>
                 </div>
                 <div class="cot-field">
                   <span class="cot-label">Porcentaje del consumo a cubrir <output id="cot-cov-out">100 %</output></span>
@@ -537,7 +862,8 @@
             </div>
             <div class="cot-actions-res">
               <button type="button" class="cot-btn cot-btn-ghost" data-goto="1">Modificar datos</button>
-              <button type="button" class="cot-btn" id="cot-print">Imprimir o guardar en PDF</button>
+              <label class="cot-client"><span>Nombre del cliente (opcional)</span><input type="text" id="cot-client" placeholder="Nombre o empresa" autocomplete="off"></label>
+              <button type="button" class="cot-btn" id="cot-print"><span aria-hidden="true">⎙</span> Generar reporte PDF</button>
             </div>
           </section>
         </div>
@@ -786,14 +1112,14 @@ footer b{color:#fff}
 </section>
 </main>
 <footer>
-<div class="wrap"><p style="margin:0"><b>A01743998</b><br>Material didáctico elaborado como parte del curso TE1020, Análisis de circuitos eléctricos. Modelo cualitativo con fines educativos.</p></div>
+<div class="wrap"><p style="margin:0"><b>Go Solar · A01743998</b><br>Material didáctico elaborado como parte del curso TE1020, Análisis de circuitos eléctricos. Modelo cualitativo con fines educativos.</p></div>
 </footer>
 </div></template>
 
   <footer>
     <div class="container footer-inner">
-      <div><div class="footer-brand">A01743998</div><p>Ingeniería para soluciones fotovoltaicas.</p></div>
-      <div class="footer-note">A01743998 · Cotiza. Instala. Ahorra.<div class="disclaimer">Proyecto académico. Las cifras y configuraciones de una cotización real deberán sustentarse con datos medidos, fichas técnicas vigentes y validación profesional.</div></div>
+      <div><div class="footer-brand">Go Solar</div><p class="footer-id">A01743998 · Ángel Trujillo Armenta</p><p>Ingeniería para soluciones fotovoltaicas.</p></div>
+      <div class="footer-note">Go Solar · Cotiza. Instala. Ahorra.<div class="disclaimer">Las propuestas generadas son un dimensionamiento y una cotización preliminar; el proyecto ejecutivo se confirma con visita técnica, fichas técnicas vigentes y validación profesional.</div></div>
     </div>
   </footer>
   <script src="js/main.js" defer></script>
@@ -837,6 +1163,9 @@ footer b{color:#fff}
     { n: 'Acapulco, Gro.', y: 6.51, lat: 16.9, tilt: 16 },
     { n: 'Otra ubicación', y: null, lat: null, tilt: null },
   ];
+  const LINKS = { lr540: 'https://www.syscom.mx/productosinfo/255488', lr645: 'https://syscom.mx/products/237575', lr645f: 'https://syscom.mx/products/255487',
+    lp730: 'https://syscom.mx/products/247256', lp660: 'https://www.syscom.mx/principal/listadopormarca/LEAPTON', lp620: 'https://www.syscom.mx/principal/listadopormarca/LEAPTON' };
+  window.GS_CATALOGO = CATALOGO; window.GS_CIUDADES = CIUDADES;
   const PR = 0.80;
   const DIAS_MES = 30.4;
 
@@ -911,7 +1240,7 @@ footer b{color:#fff}
   }
   document.querySelectorAll('[data-open-cot]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); show(); }));
   ov.querySelectorAll('[data-close-cot]').forEach((el) => el.addEventListener('click', () => hide()));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) hide(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open && !document.getElementById('rep-overlay').classList.contains('is-open')) hide(); });
   window.addEventListener('popstate', () => { location.hash === '#cotizador' ? show() : hide(true); });
   if (location.hash === '#cotizador') show();
 
@@ -1117,7 +1446,7 @@ footer b{color:#fff}
       }
     }
     S.kwhMes = mensual;
-    $('cot-price-wrap').hidden = tarifaSel() !== 'otra';
+    $('cot-price').disabled = tarifaSel() !== 'otra'; $('cot-price-hint').textContent = tarifaSel() === 'otra' ? 'Se usa este costo para calcular el consumo y el ahorro.' : 'Para usar este costo elige «Capturar costo en MXN/kWh» en la tarifa.';
     $('cot-bill-year').textContent = Number.isFinite(mensual) ? money(costoAnual(mensual)) : '—';
     S.cov = +$('cot-cov').value / 100;
     $('cot-cov-out').textContent = Math.round(S.cov * 100) + ' %';
@@ -1262,6 +1591,7 @@ footer b{color:#fff}
     const row = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
     $('cot-spec').innerHTML = [
       row('Clave SYSCOM', r.m.sku),
+      row('Proveedor', `<a href="${LINKS[r.m.id]}" target="_blank" rel="noopener">SYSCOM · ver producto</a>`),
       row('Dimensiones del módulo', `${nf(r.m.L * 1000, 0)} × ${nf(r.m.A * 1000, 0)} mm`),
       row('Superficie de módulos', `${nf(r.area, 1)} m²`),
       row('Densidad de potencia', `${nf(r.wpm2, 0)} W/m²`),
@@ -1278,7 +1608,90 @@ footer b{color:#fff}
       row('Recuperación de la inversión', `${anios(r.pbMin)} – ${anios(r.pbMax)} años`),
     ].join('');
   }
-  $('cot-print').addEventListener('click', () => window.print());
+  /* ---------- Reporte técnico-comercial de la cotización ---------- */
+  function buildCotReport() {
+    const G = window.GS_REP; if (!G) return;
+    renderResults();
+    const R = S.results, r = R.rows.find((x) => x.m.id === S.sel) || R.best, m = r.m, a = areas(), site = R.site;
+    const e = G.esc, cliente = ($('cot-client').value || '').trim();
+    const sub = 'Propuesta técnico-comercial · Cotización';
+    const P = (n, t, b) => G.page(n, t, b, sub);
+    const tarTxt = { '1F': 'Tarifa 1F', '1': 'Tarifa 1', otra: `Precio promedio ${money(precioOtra())}/kWh` }[tarifaSel()];
+    const despues = R.pagoAntes - r.ahorro;
+    const yAnual = R.ymes * 12;
+    const formaTxt = S.shape === 'rect' ? `Rectangular de ${nf(S.W, 1)} × ${nf(S.L, 1)} m` : `Circular de ${nf(S.D, 1)} m de diámetro`;
+    const montaje = S.mount === 'tilt' ? `Estructura inclinada a ${r.lay.tilt}° con ${nf(r.lay.pitchY, 2)} m entre filas` : 'Paneles sobre el techo inclinado';
+    const layoutSVG = $('cot-layout').outerHTML.replace('id="cot-layout"', 'class="au-svg rp-layout"');
+    const cover = G.cover({ title: 'Sistema fotovoltaico interconectado a la red',
+      sub: `${cliente ? e(cliente) + ' · ' : ''}${e(site.name)} · ${nf(S.kwhMes, 0)} kWh al mes`,
+      kpis: [[`${nf(r.kWp, 2)} kWp`, `${r.n} módulos ${m.marca} ${m.W} W`], [money(r.ahorro).replace(/\.\d\d$/, ''), 'Ahorro anual'], [`${money(r.invMin).replace(/\.\d\d$/, '')}–${money(r.invMax).replace(/\.\d\d$/, '')}`, 'Inversión total'], [`${anios(r.pbMin)}–${anios(r.pbMax)} años`, 'Recuperación']],
+      client: cliente ? e(cliente) : 'Cliente Go Solar', clientLabel: 'Preparado para', clientSub: `Elaboró ${G.autor.nombre} · ${G.autor.matricula}` });
+    const p1 = P(1, 'Resumen ejecutivo', `
+      <p class="rp-lead">Proponemos instalar <b>${r.n} paneles solares ${m.marca} de ${m.W} W</b> (${nf(r.kWp, 2)} kWp) en ${S.shape === 'rect' ? 'el área rectangular' : 'el área circular'} de ${nf(a.free, 1)} m² libres. El sistema generaría alrededor de <b>${nf(r.gen, 0)} kWh al mes</b>, el ${nf(r.cover * 100, 0)} % de la meta de ${nf(R.meta, 0)} kWh, y reduciría el pago anual a CFE de <b>${money(R.pagoAntes)}</b> a <b>${money(despues)}</b>.</p>
+      <div class="rp-kpis"><div><span>Consumo mensual</span><b>${nf(S.kwhMes, 0)} kWh</b></div><div><span>Generación mensual</span><b>${nf(r.gen, 0)} kWh</b></div><div><span>Ahorro anual</span><b>${money(r.ahorro, 0)}</b></div><div><span>Se paga solo en</span><b>${anios(r.pbMin)}–${anios(r.pbMax)} años</b></div></div>
+      <h3>¿Por qué este panel?</h3><p>${r.best ? porQue(r, R) : `Seleccionado por el cliente entre ${R.rows.length} modelos del catálogo; el de mejor valor es ${R.best.m.marca} ${R.best.m.W} W.`}</p>
+      <h3>Pago anual a CFE (MXN)</h3>${G.barsH([{ l: 'Hoy', v: R.pagoAntes, c: '#1D3A78' }, { l: 'Con paneles Go Solar', v: Math.max(despues, 0), c: '#FF4FA3' }], 'MXN')}
+      <ul class="rp-list"><li><b>Ahorro desde el primer recibo:</b> la energía solar sustituye la que hoy se compra a CFE; los excedentes se acreditan con medición neta.</li>
+      <li><b>Equipos comerciales:</b> módulos ${m.marca} disponibles en SYSCOM, con garantía de fabricante.</li>
+      <li><b>Diseño a la medida:</b> los paneles se acomodaron sobre el área real descontando ${S.obs.length} obstáculo(s).</li></ul>`);
+    const p2 = P(2, 'Análisis del consumo', `
+      <p>${S.mode === 'kwh' ? `El consumo se capturó directamente en kWh (${$('cot-kwh-per').value === '2' ? 'recibo bimestral' : 'recibo mensual'}): ${nf(+$('cot-kwh').value, 0)} kWh.` : `El consumo se calculó a partir del recibo de CFE: ${e($('cot-bill-detail').textContent)}`}</p>
+      <table class="rp-table rp-kv"><tbody>
+        <tr><td>Consumo mensual</td><td>${nf(S.kwhMes, 0)} kWh</td></tr><tr><td>Consumo diario</td><td>${nf(S.kwhMes / DIAS_MES, 1)} kWh</td></tr>
+        <tr><td>Consumo anual</td><td>${nf(S.kwhMes * 12, 0)} kWh</td></tr><tr><td>Tarifa</td><td>${tarTxt}</td></tr>
+        <tr><td>Pago anual estimado a CFE (con IVA)</td><td>${money(R.pagoAntes)}</td></tr><tr><td>Meta de generación</td><td>${Math.round(S.cov * 100)} % del consumo = ${nf(R.meta, 0)} kWh/mes</td></tr>
+        <tr><td>Recurso solar (${e(site.name)})</td><td>${nf(site.y, 2)} h solares pico × factor de desempeño ${PR} = ${nf(R.ymes, 0)} kWh/mes por kWp</td></tr>
+        <tr><td>Potencia requerida = meta ÷ producción por kWp</td><td>${nf(R.meta, 0)} ÷ ${nf(R.ymes, 0)} = ${nf(R.kWpReq, 2)} kWp</td></tr>
+      </tbody></table>
+      <h3>Consumo contra generación (kWh/mes)</h3>${G.barsH([{ l: 'Consumo', v: S.kwhMes, c: '#1D3A78' }, { l: 'Meta de generación', v: R.meta, c: '#2E5BFF' }, { l: `Generación ${m.marca} ${m.W} W`, v: r.gen, c: '#FF4FA3' }], 'kWh')}`);
+    const p3 = P(3, 'Área disponible y distribución', `
+      <table class="rp-table rp-kv"><tbody>
+        <tr><td>Forma del área</td><td>${formaTxt}</td></tr><tr><td>Superficie total · obstáculos · libre</td><td>${nf(a.tot, 1)} · ${nf(a.obs, 1)} · ${nf(a.free, 1)} m²</td></tr>
+        <tr><td>Montaje</td><td>${montaje}</td></tr><tr><td>Distancia libre a bordes y obstáculos</td><td>${nf(S.m, 2)} m</td></tr>
+        <tr><td>Paneles propuestos · capacidad del área</td><td>${r.n} · ${r.max} módulos (${r.lay.orient})</td></tr><tr><td>Superficie ocupada por módulos</td><td>${nf(r.area, 1)} m²</td></tr>
+      </tbody></table>
+      <h3>Vista superior (el norte apunta hacia arriba)</h3><div class="rp-layout-wrap">${layoutSVG}</div>
+      <p class="rp-note">Azul: paneles propuestos. Línea punteada: espacios disponibles para ampliar. Gris: obstáculos marcados por el cliente.</p>
+      ${S.obs.length ? `<p class="rp-note">Obstáculos: ${S.obs.map((o, i) => `${i + 1}) ${o.t === 'rect' ? `rectángulo ${nf(o.w, 2)} × ${nf(o.h, 2)} m` : `círculo Ø ${nf(o.r * 2, 2)} m`}`).join(' · ')}.</p>` : ''}`);
+    const p4 = P(4, 'Sistema recomendado y alternativas', `
+      <table class="rp-table"><thead><tr><th>Componente</th><th>Especificaciones técnicas</th></tr></thead><tbody>
+        <tr><td><b>Módulo FV</b><br>${m.marca} ${m.modelo}</td><td>${m.W} W · ${m.tec} · eficiencia ${nf(m.ef, 1)} % · Voc ${m.Voc} V · Isc ${m.Isc} A · Vmp ${m.Vmp} V · Imp ${m.Imp} A · ${nf(m.L * 1000, 0)} × ${nf(m.A * 1000, 0)} mm · clave SYSCOM ${e(m.sku)}</td></tr>
+        <tr><td><b>Arreglo</b></td><td>${r.n} módulos · ${nf(r.kWp, 2)} kWp · ${nf(r.wpm2, 0)} W/m² · generación de ${nf(r.gen * 12, 0)} kWh/año</td></tr>
+      </tbody></table>
+      <h3>Comparativa de los ${R.rows.length} modelos del catálogo</h3>
+      <table class="rp-table"><thead><tr><th>Modelo</th><th class="num">Módulos</th><th class="num">kWp</th><th class="num">kWh/mes</th><th class="num">Cobertura</th><th class="num">Módulos con IVA</th><th class="num">Recuperación</th></tr></thead><tbody>
+      ${R.rows.map((x) => `<tr${x.m.id === m.id ? ' style="font-weight:700"' : ''}><td>${x.m.marca} ${x.m.W} W${x.best ? ' · <b style="color:#D02F7E">Mejor valor</b>' : ''}</td><td class="num">${x.n}</td><td class="num">${nf(x.kWp, 2)}</td><td class="num">${nf(x.gen, 0)}</td><td class="num">${nf(x.cover * 100, 0)} %</td><td class="num">${money(x.costo * (1 + IVA), 0)}</td><td class="num">${anios(x.pbMin)}–${anios(x.pbMax)} años</td></tr>`).join('')}
+      </tbody></table>
+      <h3>Inversión en módulos por modelo (miles de MXN, IVA incluido)</h3>${G.barsH(R.rows.map((x) => ({ l: `${x.m.marca} ${x.m.W} W`, v: x.costo * (1 + IVA) / 1000, c: x.m.id === m.id ? '#FF4FA3' : '#1D3A78' })), 'mil')}`);
+    const flujo = (inv) => Array.from({ length: 26 }, (_, y) => -inv + r.ahorro * y);
+    const p5 = P(5, 'Presupuesto, ahorro y recuperación', `
+      <table class="rp-table"><thead><tr><th>Concepto</th><th class="num">Cant.</th><th class="num">Precio unitario</th><th class="num">Importe</th></tr></thead><tbody>
+        <tr><td><b>Módulos fotovoltaicos</b><br><small>${m.marca} ${m.modelo} · SYSCOM · IVA incluido</small></td><td class="num">${r.n}</td><td class="num">${money(r.unit * (1 + IVA))}</td><td class="num">${money(r.costo * (1 + IVA))}</td></tr>
+        <tr><td><b>Resto del sistema</b><br><small>Inversor, estructura, cableado, protecciones, instalación e interconexión (${money(BOS_KWP.min, 0)}–${money(BOS_KWP.max, 0)} por kWp)</small></td><td class="num">${nf(r.kWp, 2)} kWp</td><td class="num">rango</td><td class="num">${money(r.kWp * BOS_KWP.min, 0)}–${money(r.kWp * BOS_KWP.max, 0)}</td></tr>
+      </tbody><tfoot><tr><td colspan="3">Inversión total estimada (IVA incluido)</td><td class="num">${money(r.invMin, 0)}–${money(r.invMax, 0)}</td></tr></tfoot></table>
+      <div class="rp-kpis"><div><span>Pago anual hoy</span><b>${money(R.pagoAntes, 0)}</b></div><div><span>Pago anual con paneles</span><b>${money(despues, 0)}</b></div><div><span>Ahorro anual</span><b>${money(r.ahorro, 0)}</b></div><div><span>Recuperación</span><b>${anios(r.pbMin)}–${anios(r.pbMax)} años</b></div></div>
+      <h3>Flujo de efectivo acumulado (MXN)</h3>${G.lineMulti([{ v: flujo(r.invMin), c: '#FF4FA3', l: 'Inversión mínima' }, { v: flujo(r.invMax), c: '#2E5BFF', l: 'Inversión máxima', dash: true }])}
+      <p class="rp-note">Recuperación = inversión total ÷ ahorro anual = ${money(r.invMin, 0)}–${money(r.invMax, 0)} ÷ ${money(r.ahorro, 0)}. El ahorro se calcula con las tarifas vigentes de CFE, sin incrementos futuros, por lo que el resultado es conservador.</p>`);
+    const p6 = P(6, 'Referencias, supuestos y limitaciones', `
+      <h3>Referencias</h3><ol class="rp-refs">
+        <li>Catálogo SYSCOM de módulos solares (venta por pallet), consultado el 1 de diciembre de 2026: https://www.syscom.mx/categories/66416</li>
+        <li>Fichas técnicas de los fabricantes LONGi y Leapton (dimensiones, eficiencia y parámetros eléctricos en STC).</li>
+        <li>Recurso solar por ubicación con datos NASA POWER: profilesolar.com/countries/MX/</li>
+        <li>Cuotas CFE 2026 de las tarifas domésticas 1 y 1F (verano de mayo a octubre en Sinaloa).</li>
+        <li>Rango de costo de instalación residencial completa en México 2026 (18 000–28 000 MXN por kWp): https://laverdadnoticias.com/futuro-ahora/tecnologia-verde/paneles-solares-precio-ahorro</li></ol>
+      <h3>Supuestos</h3><ul class="rp-list rp-small">
+        <li>Factor de desempeño de ${PR} por temperatura, cableado, inversor y suciedad; no se considera la ganancia de la cara posterior de los módulos bifaciales.</li>
+        <li>Consumo mensual constante a lo largo del año e IVA de 16 % sobre la energía.</li>
+        <li>Resto del sistema de ${money(BOS_KWP.min, 0)} a ${money(BOS_KWP.max, 0)} por kWp, obtenido del costo de mercado de una instalación completa menos el costo de los módulos.</li>
+        <li>Medición neta con CFE para compensar excedentes; precios sujetos a cambio y disponibilidad.</li></ul>
+      <h3>Limitaciones</h3><ul class="rp-list rp-small">
+        <li>Es un dimensionamiento y una cotización preliminar; la propuesta final se confirma con visita técnica.</li>
+        <li>No incluye análisis estructural, estudio de sombras de edificios o árboles cercanos ni trámites ante CFE.</li>
+        <li>El ahorro no considera cargos mínimos, DAP ni cambios de tarifa.</li></ul>
+      <div class="rp-sign"><div><b>${G.autor.nombre}</b><span>Responsable del desarrollo · ${G.autor.matricula} · ${G.autor.grupo}</span></div><div><b>Go Solar</b><span>Ingeniería para soluciones fotovoltaicas</span></div></div>`);
+    G.open(cover + p1 + p2 + p3 + p4 + p5 + p6);
+  }
+  $('cot-print').addEventListener('click', buildCotReport);
 
   /* ---------- Navegación entre pasos ---------- */
   function valid(step) {
@@ -1314,6 +1727,511 @@ footer b{color:#fff}
   // Validación en vivo del paso 1
   ['cot-w', 'cot-l', 'cot-d'].forEach((id) => $(id).addEventListener('input', updateNav));
   renderStep1(); renderStep3(); go(1);
+})();
+
+/* Go Solar — Caso de estudio: aula + reporte técnico-comercial (A01743998) */
+(() => {
+  const ov = document.getElementById('aula-overlay');
+  if (!ov) return;
+  const $ = (id) => document.getElementById(id);
+  const nf = (x, d = 0) => Number.isFinite(x) ? x.toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
+  const money = (x, d = 2) => Number.isFinite(x) ? '$' + nf(x, d) : '—';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------- Datos del autor ---------- */
+  const AUTOR = { nombre: 'Ángel Trujillo Armenta', matricula: 'A01743998', grupo: 'TE1020.301', marca: 'Go Solar' };
+  const FECHA_CONSULTA = '4 de diciembre de 2026';
+
+  /* ---------- Catálogo compartido con el cotizador ---------- */
+  const CAT = window.GS_CATALOGO || [];
+  const CIUDADES = (window.GS_CIUDADES || []).filter((c) => c.y !== null);
+  const LINK_SYSCOM_MOD = {
+    lr540: 'https://www.syscom.mx/productosinfo/255488', lr645: 'https://syscom.mx/products/237575', lr645f: 'https://syscom.mx/products/255487',
+    lp730: 'https://syscom.mx/products/247256', lp660: 'https://www.syscom.mx/principal/listadopormarca/LEAPTON', lp620: 'https://www.syscom.mx/principal/listadopormarca/LEAPTON' };
+  const SYSCOM_CAT = 'https://www.syscom.mx/categories/66416';
+
+  /* Inversor híbrido: Huawei SUN2000-5KTL-L1 (ficha técnica Huawei FusionSolar) */
+  const INV = {
+    marca: 'Huawei', modelo: 'SUN2000-5KTL-L1', tipo: 'Inversor híbrido monofásico para interconexión con CFE',
+    Pac: 5000, Vac: '220/230 V', Iac: 22.7, Vmax: 600, Vstart: 100, mpptMin: 90, mpptMax: 560, Vrated: 360,
+    nMppt: 2, Impp: 12.5, Isc: 18, PpvMax: 7500, eff: 98.4, batV: '350–560 V CD', batVmin: 350, batVmax: 560, batCompat: ['LUNA2000-5-E0'], batI: 15, batChg: 5000, batDis: 5000,
+    precio: 11139.00, ivaIncl: true, proveedor: 'Intercompras',
+    url: 'https://intercompras.com/p/inversor-hibrido-huawei-sun2000-5ktl-l1-inversor-hibrido-interconexion-a-407351',
+    ficha: 'https://solar.huawei.com/-/media/Solar/attachment/pdf/la/datasheet/FusionSolar_Residential_Commercial_Datasheet.pdf',
+  };
+  /* Almacenamiento: Huawei LUNA2000 (módulo de potencia + módulos de batería de 5 kWh) */
+  const PWR = { marca: 'Huawei', modelo: 'LUNA2000-5KW-C0', desc: 'Módulo de potencia (hasta 3 baterías)', Vmin: 350, Vmax: 560, precio: 15259.00,
+    proveedor: 'Cyberpuerta', url: 'https://www.cyberpuerta.mx/Energia/Energia-Solar/Modulos-de-Bateria/Huawei-Modulo-de-Potencia-LUNA2000-5KW-C0-hasta-3-Baterias-No-Incluye-Baterias.html' };
+  const BAT = { marca: 'Huawei', modelo: 'LUNA2000-5-E0', desc: 'Módulo de batería LiFePO4', kWh: 5, dod: 100, precio: 31829.00,
+    nota: 'último precio registrado', proveedor: 'Cyberpuerta',
+    url: 'https://www.cyberpuerta.mx/Energia/Energia-Solar/Baterias-Solares/Huawei-Bateria-Sellada-LUNA2000-5-E0-Litio-600V-5000mAh.html',
+    ficha: 'https://solar.huawei.com/-/media/Solar/attachment/pdf/es/datasheet/LUNA2000-5-15-S0.pdf' };
+  const BETA_VOC = -0.30; // %/°C, valor conservador para silicio monocristalino
+  const IVA = 0.16;
+
+  /* Perfil mensual: días de clase (calendario escolar típico) y HSP estacional de Culiacán (profilesolar / NASA POWER) */
+  const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const DIAS_CLASE = [20, 19, 19, 14, 20, 21, 10, 5, 21, 22, 18, 11];
+  const ESTACION = [5.24, 5.24, 8.07, 8.07, 8.07, 7.07, 7.07, 7.07, 5.87, 5.87, 5.87, 5.24];
+  const DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+  const INV_DEFAULT = [
+    { n: 'Luminaria LED tipo panel 60 × 60 cm', q: 8, w: 40, h: 8, r: true },
+    { n: 'Minisplit inverter 1.5 t (18 000 BTU/h)', q: 2, w: 1300, h: 6, r: false },
+    { n: 'Proyector multimedia', q: 1, w: 280, h: 5, r: true },
+    { n: 'Computadora del docente', q: 1, w: 120, h: 7, r: true },
+    { n: 'Ventilador de techo', q: 2, w: 75, h: 4, r: false },
+    { n: 'Bocina amplificada', q: 1, w: 40, h: 2, r: false },
+    { n: 'Carga de laptops y tabletas', q: 10, w: 45, h: 3, r: false },
+    { n: 'Punto de acceso Wi-Fi', q: 1, w: 15, h: 10, r: true },
+  ];
+  let inv = INV_DEFAULT.map((e) => ({ ...e }));
+  let R = null;
+
+  /* ---------- Abrir / cerrar ---------- */
+  function overlay(el, hashName) {
+    let open = false, pushed = false, last = null;
+    const api = {
+      show() {
+        if (open) return; last = document.activeElement; el.hidden = false; open = true;
+        document.body.classList.add('sim-lock'); requestAnimationFrame(() => el.classList.add('is-open'));
+        if (hashName && location.hash !== '#' + hashName) { try { history.pushState(null, '', '#' + hashName); pushed = true; } catch (e) { pushed = false; } }
+      },
+      hide(fromHistory) {
+        if (!open) return; open = false; el.classList.remove('is-open');
+        if (!document.querySelector('.sim-overlay.is-open')) document.body.classList.remove('sim-lock');
+        setTimeout(() => { if (!open) el.hidden = true; }, 320);
+        if (hashName && !fromHistory && location.hash === '#' + hashName) { try { if (pushed) history.back(); else history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* vista aislada */ } }
+        pushed = false; if (last) last.focus({ preventScroll: true });
+      },
+      get open() { return open; },
+    };
+    return api;
+  }
+  const A = overlay(ov, 'aula');
+  const repOv = $('rep-overlay');
+  const RP = overlay(repOv, null);
+  document.querySelectorAll('[data-open-aula]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); A.show(); calc(); }));
+  ov.querySelectorAll('[data-close-aula]').forEach((b) => b.addEventListener('click', () => A.hide()));
+  repOv.querySelectorAll('[data-close-rep]').forEach((b) => b.addEventListener('click', () => RP.hide()));
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (RP.open) RP.hide(); else if (A.open) A.hide(); });
+  window.addEventListener('popstate', () => { if (location.hash === '#aula') { A.show(); calc(); } else A.hide(true); });
+
+  /* ---------- Tabs ---------- */
+  ov.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+    ov.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    ov.querySelectorAll('[data-panel]').forEach((p) => p.classList.toggle('is-on', p.dataset.panel === b.dataset.tab));
+  }));
+
+  /* ---------- Selects ---------- */
+  CIUDADES.forEach((c, i) => { const o = document.createElement('option'); o.value = i; o.textContent = c.n; $('au-city').appendChild(o); });
+  const optAuto = document.createElement('option'); optAuto.value = 'auto'; optAuto.textContent = 'Mejor valor (automático)'; $('au-mod').appendChild(optAuto);
+  CAT.forEach((m) => { const o = document.createElement('option'); o.value = m.id; o.textContent = `${m.marca} ${m.W} W · ${m.modelo}`; $('au-mod').appendChild(o); });
+  $('au-city').addEventListener('change', () => { const c = CIUDADES[+$('au-city').value]; if (c) $('au-hsp').value = c.y; calc(); });
+
+  /* ---------- Inventario editable ---------- */
+  function renderInv() {
+    const tb = $('au-inv').querySelector('tbody');
+    tb.innerHTML = inv.map((e, i) => `<tr data-i="${i}">
+      <td><input type="text" data-f="n" value="${esc(e.n)}" aria-label="Equipo"></td>
+      <td><input type="number" data-f="q" value="${e.q}" min="0" step="1" aria-label="Cantidad"></td>
+      <td><input type="number" data-f="w" value="${e.w}" min="0" step="1" aria-label="Potencia"></td>
+      <td><input type="number" data-f="h" value="${e.h}" min="0" max="24" step="0.5" aria-label="Horas por día"></td>
+      <td class="c"><input type="checkbox" data-f="r" ${e.r ? 'checked' : ''} aria-label="Respaldo"></td>
+      <td class="num" data-o="dem"></td><td class="num" data-o="en"></td>
+      <td><button type="button" class="au-del" data-del="${i}" aria-label="Quitar">✕</button></td></tr>`).join('');
+  }
+  $('au-inv').addEventListener('input', (e) => {
+    const tr = e.target.closest('tr[data-i]'); if (!tr) return; const f = e.target.dataset.f; const it = inv[+tr.dataset.i];
+    if (f === 'n') it.n = e.target.value; else if (f === 'r') it.r = e.target.checked; else it[f] = Math.max(0, +e.target.value || 0);
+    calc(false);
+  });
+  $('au-inv').addEventListener('change', (e) => { if (e.target.dataset.f === 'r') { inv[+e.target.closest('tr').dataset.i].r = e.target.checked; calc(false); } });
+  $('au-inv').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (!b) return; inv.splice(+b.dataset.del, 1); renderInv(); calc(false); });
+  $('au-add').addEventListener('click', () => { inv.push({ n: 'Nuevo equipo', q: 1, w: 100, h: 4, r: false }); renderInv(); calc(false); });
+  $('au-reset').addEventListener('click', () => {
+    inv = INV_DEFAULT.map((e) => ({ ...e })); renderInv();
+    const def = { 'au-days': 190, 'au-cov': 100, 'au-pr': 0.8, 'au-hsp': 6.56, 'au-ns': 4, 'au-np': 1, 'au-tmin': 5, 'au-tmax': 70, 'au-auth': 6, 'au-etab': 0.95, 'au-price': 4.00, 'au-esc': 0, 'au-bos': 8000, 'au-deg': 0.5 };
+    Object.entries(def).forEach(([k, v]) => { $(k).value = v; });
+    $('au-auto').checked = true; $('au-mod').value = 'auto'; $('au-city').value = 0; calc();
+  });
+  ov.querySelectorAll('.au-wrap input:not([data-f]), .au-wrap select').forEach((el) => {
+    el.addEventListener('input', () => calc()); el.addEventListener('change', () => calc());
+  });
+
+  /* ---------- Cálculo ---------- */
+  const v = (id) => +$(id).value;
+  function configAuto(m, N, tmin, tmax) {
+    const vocC = m.Voc * (1 + BETA_VOC / 100 * (tmin - 25)), vmpH = m.Vmp * (1 + BETA_VOC / 100 * (tmax - 25));
+    const nsMax = Math.floor(INV.Vmax / vocC), nsMin = Math.max(Math.ceil(INV.mpptMin / vmpH), Math.ceil(INV.Vstart / (m.Voc * (1 + BETA_VOC / 100 * (tmax - 25)))));
+    if (N <= nsMax && N >= nsMin) return { ns: N, np: 1 };
+    const ns = Math.max(nsMin, Math.ceil(N / 2));
+    return { ns: Math.min(ns, nsMax), np: 2 };
+  }
+  function calc(rerenderInv = false) {
+    if (rerenderInv) renderInv();
+    // consumo
+    let dem = 0, dDay = 0, demR = 0, dDayR = 0;
+    inv.forEach((e) => { const p = e.q * e.w, en = p * e.h / 1000; dem += p; dDay += en; if (e.r) { demR += p; dDayR += en; } });
+    $('au-inv').querySelectorAll('tbody tr').forEach((tr) => {
+      const e = inv[+tr.dataset.i]; tr.querySelector('[data-o="dem"]').textContent = nf(e.q * e.w, 0); tr.querySelector('[data-o="en"]').textContent = nf(e.q * e.w * e.h / 1000, 2);
+    });
+    $('au-inv').querySelector('tfoot').innerHTML = `<tr><td colspan="5">Total del aula · cargas con respaldo: ${nf(demR, 0)} W y ${nf(dDayR, 2)} kWh/día</td><td class="num">${nf(dem, 0)}</td><td class="num">${nf(dDay, 2)}</td><td></td></tr>`;
+    const days = Math.max(1, v('au-days'));
+    const anual = dDay * days;
+    const sumDC = DIAS_CLASE.reduce((a, b) => a + b, 0);
+    const mesCons = DIAS_CLASE.map((d) => dDay * d * days / sumDC);
+
+    // paneles
+    const hsp = v('au-hsp'), pr = v('au-pr'), cov = v('au-cov') / 100, tmin = v('au-tmin'), tmax = v('au-tmax');
+    const kWpReq = anual * cov / (hsp * pr * 365);
+    const opts = CAT.map((m) => { const N = Math.max(1, Math.ceil(kWpReq * 1000 / m.W)); return { m, N, costo: N * m.pallet / m.pzas }; });
+    const bestOpt = opts.reduce((a, b) => (b.costo < a.costo ? b : a), opts[0]);
+    const modSel = $('au-mod').value;
+    const o = modSel === 'auto' ? bestOpt : opts.find((x) => x.m.id === modSel) || bestOpt;
+    const m = o.m;
+    let ns, np;
+    if ($('au-auto').checked) { ({ ns, np } = configAuto(m, o.N, tmin, tmax)); $('au-ns').value = ns; $('au-np').value = np; }
+    else { ns = Math.max(1, Math.round(v('au-ns'))); np = Math.min(2, Math.max(1, Math.round(v('au-np')))); }
+    $('au-ns').disabled = $('au-np').disabled = $('au-auto').checked;
+    const N = ns * np, kWp = N * m.W / 1000;
+    const k = 1 + BETA_VOC / 100;
+    const vocC = ns * m.Voc * (1 + BETA_VOC / 100 * (tmin - 25)), vmpC = ns * m.Vmp * (1 + BETA_VOC / 100 * (tmin - 25));
+    const vmpH = ns * m.Vmp * (1 + BETA_VOC / 100 * (tmax - 25)), vocH = ns * m.Voc * (1 + BETA_VOC / 100 * (tmax - 25));
+    void k;
+    const arr = { Voc: ns * m.Voc, Vmp: ns * m.Vmp, Isc: np * m.Isc, Imp: np * m.Imp, P: kWp * 1000 };
+    const clip = Math.max(0, (m.Imp - INV.Impp) / m.Imp);
+    const genAnual = kWp * hsp * pr * 365;
+    const mesGen = ESTACION.map((h, i) => kWp * h * pr * DIAS_MES[i] * (hsp / 6.5625));
+
+    // inversor
+    const dcac = kWp * 1000 / INV.Pac; const R0dem = dem;
+    const chk = (ok, warn, t, d, val) => ({ s: ok ? 'ok' : warn ? 'warn' : 'bad', t, d, val });
+    const invChecks = [
+      chk(genAnual >= anual * cov * 0.98, true, 'El arreglo cubre la meta de energía', `Generación anual contra ${nf(cov * 100, 0)} % del consumo (${nf(anual * cov, 0)} kWh)`, `${nf(genAnual, 0)} kWh`),
+      chk(vocC <= INV.Vmax, false, 'Voltaje de circuito abierto en frío ≤ voltaje máximo de entrada', `Ns × Voc × [1 + β(Tmín − 25 °C)] con Tmín = ${tmin} °C`, `${nf(vocC, 0)} V ≤ ${INV.Vmax} V`),
+      chk(vmpH >= INV.mpptMin && vocH >= INV.Vstart, false, 'Voltaje en caliente dentro del arranque y del rango MPPT', `Vmp a ${tmax} °C debe ser ≥ ${INV.mpptMin} V y Voc ≥ ${INV.Vstart} V para arrancar`, `${nf(vmpH, 0)} V ≥ ${INV.mpptMin} V`),
+      chk(vmpC <= INV.mpptMax, false, 'Voltaje de máxima potencia en frío ≤ límite MPPT', `El inversor sigue el punto de máxima potencia hasta ${INV.mpptMax} V`, `${nf(vmpC, 0)} V ≤ ${INV.mpptMax} V`),
+      chk(m.Isc * (1 + 0.05 / 100 * (tmax - 25)) <= INV.Isc, false, 'Corriente de cortocircuito por MPPT ≤ máxima admisible', 'Una cadena por cada seguidor MPPT', `${nf(m.Isc, 2)} A ≤ ${INV.Isc} A`),
+      chk(m.Imp <= INV.Impp, true, 'Corriente de operación por MPPT', m.Imp <= INV.Impp ? 'Dentro del límite de operación' : `El inversor limita la corriente a ${INV.Impp} A; con irradiancia máxima se recorta hasta ${nf(clip * 100, 0)} % de la potencia de la cadena`, `${nf(m.Imp, 2)} A / ${INV.Impp} A`),
+      chk(arr.P <= INV.PpvMax, false, 'Potencia fotovoltaica ≤ máxima recomendada', `Máximo recomendado ${nf(INV.PpvMax, 0)} Wp`, `${nf(arr.P, 0)} Wp`),
+      chk(dcac >= 0.7 && dcac <= 1.5, true, 'Relación potencia CD / CA', dcac < 0.7 ? `Inversor con capacidad de sobra: permite ampliar el arreglo hasta ${nf(INV.PpvMax, 0)} Wp y alimentar todas las cargas del aula (${nf(R0dem, 0)} W); no compromete la seguridad` : dcac > 1.5 ? 'Arreglo sobredimensionado: habrá recorte de potencia' : 'Rango usual de diseño 0.7–1.5', nf(dcac, 2)),
+      chk(np <= INV.nMppt, false, 'Número de cadenas ≤ seguidores MPPT', `${INV.nMppt} MPPT con una entrada cada uno`, `${np} / ${INV.nMppt}`),
+    ];
+
+    // baterías
+    const horas = v('au-auth'), etab = v('au-etab');
+    const reqKWh = demR * horas / 1000 / etab;
+    const nBat = Math.min(6, Math.max(1, Math.ceil(reqKWh / BAT.kWh)));
+    const nPwr = Math.ceil(nBat / 3);
+    const usable = nBat * BAT.kWh * (BAT.dod / 100);
+    const pDis = nPwr * (nBat / nPwr >= 2 ? 5000 : 2500);
+    const autH = demR > 0 ? usable * etab * 1000 / demR : Infinity;
+    const autD = dDayR > 0 ? usable * etab / dDayR : Infinity;
+    const batChecks = [
+      chk(autH >= horas, false, 'Capacidad suficiente para el respaldo deseado', `${nf(reqKWh, 2)} kWh requeridos = ${nf(demR, 0)} W × ${horas} h ÷ ${etab}`, `${nf(usable, 1)} kWh útiles`),
+      chk(demR <= Math.min(pDis, INV.batDis), false, 'Potencia de descarga ≥ demanda de cargas críticas', `${nBat} módulo(s) entregan hasta ${nf(Math.min(pDis, INV.batDis), 0)} W`, `${nf(demR, 0)} W`),
+      chk(PWR.Vmin >= INV.batVmin && PWR.Vmax <= INV.batVmax, false, 'Voltaje del banco dentro del rango del inversor', `Bus del banco ${PWR.Vmin}–${PWR.Vmax} V CD; entrada de baterías del inversor ${INV.batVmin}–${INV.batVmax} V CD`, `${PWR.Vmin}–${PWR.Vmax} V`),
+      chk(INV.batCompat.includes(BAT.modelo), false, 'Modelo de batería en la lista de compatibilidad del fabricante', `${INV.modelo} admite: ${INV.batCompat.join(', ')}`, BAT.modelo),
+      chk(Math.min(pDis, INV.batDis) / PWR.Vmin <= INV.batI, false, 'Corriente de descarga ≤ corriente máxima de baterías del inversor', `Peor caso: ${nf(Math.min(pDis, INV.batDis), 0)} W ÷ ${PWR.Vmin} V`, `${nf(Math.min(pDis, INV.batDis) / PWR.Vmin, 1)} A ≤ ${INV.batI} A`),
+      chk(reqKWh <= 30, false, 'Capacidad dentro del rango del sistema', 'LUNA2000 admite de 5 a 30 kWh', `${nBat} × 5 kWh`),
+    ];
+
+    // economía
+    const price = v('au-price'), escal = v('au-esc') / 100, bosK = v('au-bos'), deg = v('au-deg') / 100;
+    const unit = m.pallet / m.pzas;
+    const lines = [
+      { c: 'Módulos fotovoltaicos', d: `${N} × ${m.marca} ${m.modelo} (${m.W} W); precio proporcional del pallet de ${m.pzas} piezas`, q: N, pu: unit * (1 + IVA), src: 'SYSCOM' },
+      { c: 'Inversor híbrido', d: `${INV.marca} ${INV.modelo}`, q: 1, pu: INV.precio, src: INV.proveedor },
+      { c: 'Módulo de potencia de baterías', d: `${PWR.marca} ${PWR.modelo}`, q: nPwr, pu: PWR.precio, src: PWR.proveedor },
+      { c: 'Módulos de batería', d: `${BAT.marca} ${BAT.modelo} (5 kWh)`, q: nBat, pu: BAT.precio, src: BAT.proveedor },
+      { c: 'Estructura, cableado, protecciones e instalación', d: `${nf(kWp, 2)} kWp × ${money(bosK, 0)}/kWp`, q: 1, pu: kWp * bosK, src: 'Go Solar' },
+    ];
+    lines.forEach((l) => { l.t = l.q * l.pu; });
+    const total = lines.reduce((a, l) => a + l.t, 0);
+    const totalSinBat = total - lines[2].t - lines[3].t;
+    const enerUtil = Math.min(genAnual, anual);
+    const ahorro1 = enerUtil * price;
+    const flujo = [], flujoSB = []; let acc = -total, accSB = -totalSinBat, pb = NaN, pbSB = NaN;
+    for (let y = 1; y <= 25; y++) {
+      const g = genAnual * Math.pow(1 - deg, y - 1), a = Math.min(g, anual) * price * Math.pow(1 + escal, y - 1);
+      const prev = acc, prevSB = accSB; acc += a; accSB += a;
+      if (!Number.isFinite(pb) && acc >= 0) pb = y - 1 + (-prev) / a;
+      if (!Number.isFinite(pbSB) && accSB >= 0) pbSB = y - 1 + (-prevSB) / a;
+      flujo.push(acc); flujoSB.push(accSB);
+    }
+    const city = CIUDADES[+$('au-city').value] || CIUDADES[0];
+    R = { inv: inv.map((e) => ({ ...e })), dem, dDay, demR, dDayR, days, anual, mesCons, hsp, pr, cov, kWpReq, m, opts, bestOpt, ns, np, N, kWp, vocC, vmpC, vmpH, vocH, arr, clip,
+      genAnual, mesGen, dcac, invChecks, horas, etab, reqKWh, nBat, nPwr, usable, pDis, autH, autD, batChecks, price, escal, bosK, deg, unit, lines, total, totalSinBat,
+      ahorro1, enerUtil, flujo, flujoSB, pb, pbSB, tmin, tmax, city, ahorroCO2: null };
+    render();
+  }
+
+  /* ---------- Gráficas SVG ---------- */
+  function barsH(items, unit, color = '#1D3A78') {
+    const W = 560, rowH = 26, H = items.length * rowH + 10, max = Math.max(...items.map((i) => i.v), 1e-9), lw = 210;
+    let g = `<svg viewBox="0 0 ${W} ${H}" class="au-svg" role="img">`;
+    items.forEach((it, i) => {
+      const y = 6 + i * rowH, w = (W - lw - 110) * it.v / max;
+      g += `<text x="${lw - 8}" y="${y + 14}" text-anchor="end" font-size="11" fill="#3E4D66">${esc(it.l.length > 32 ? it.l.slice(0, 31) + '…' : it.l)}</text>`;
+      g += `<rect x="${lw}" y="${y + 3}" width="${Math.max(w, 1)}" height="15" rx="4" fill="${it.c || color}"/>`;
+      g += `<text x="${lw + w + 6}" y="${y + 14}" font-size="11" font-weight="700" fill="#0B1F44">${nf(it.v, 2)} ${unit}</text>`;
+    });
+    return g + '</svg>';
+  }
+  function barsMonth(gen, cons) {
+    const W = 640, H = 240, L = 46, B = 28, T = 14, Rr = 10, w = W - L - Rr, h = H - T - B;
+    const max = Math.max(...gen, ...cons) * 1.12 || 1, bw = w / 12;
+    let g = `<svg viewBox="0 0 ${W} ${H}" class="au-svg" role="img">`;
+    for (let k = 0; k <= 4; k++) { const y = T + h * k / 4; g += `<line x1="${L}" x2="${W - Rr}" y1="${y}" y2="${y}" stroke="#E5EAF2"/><text x="${L - 6}" y="${y + 4}" font-size="10" text-anchor="end" fill="#65738B">${nf(max * (1 - k / 4), 0)}</text>`; }
+    gen.forEach((gv, i) => {
+      const x = L + i * bw, hg = h * gv / max, hc = h * cons[i] / max;
+      g += `<rect x="${x + bw * .14}" y="${T + h - hg}" width="${bw * .34}" height="${hg}" rx="3" fill="#FF4FA3"/>`;
+      g += `<rect x="${x + bw * .52}" y="${T + h - hc}" width="${bw * .34}" height="${hc}" rx="3" fill="#1D3A78"/>`;
+      g += `<text x="${x + bw / 2}" y="${H - 10}" font-size="10" text-anchor="middle" fill="#65738B">${MESES[i]}</text>`;
+    });
+    g += `<text x="${L}" y="10" font-size="10" fill="#65738B">kWh/mes</text>`;
+    g += `<g font-size="10" fill="#3E4D66"><rect x="${W - 210}" y="2" width="10" height="10" rx="2" fill="#FF4FA3"/><text x="${W - 196}" y="11">Generación</text><rect x="${W - 120}" y="2" width="10" height="10" rx="2" fill="#1D3A78"/><text x="${W - 106}" y="11">Consumo</text></g>`;
+    return g + '</svg>';
+  }
+  function lineCash(a, b) {
+    const W = 640, H = 250, L = 64, B = 28, T = 16, Rr = 12, w = W - L - Rr, h = H - T - B;
+    const all = [...a, ...b, -R.total, -R.totalSinBat, 0], mx = Math.max(...all), mn = Math.min(...all), span = (mx - mn) || 1;
+    const X = (i) => L + w * i / 25, Y = (val) => T + h * (mx - val) / span;
+    let g = `<svg viewBox="0 0 ${W} ${H}" class="au-svg" role="img">`;
+    for (let k = 0; k <= 4; k++) { const val = mx - span * k / 4, y = Y(val); g += `<line x1="${L}" x2="${W - Rr}" y1="${y}" y2="${y}" stroke="#E5EAF2"/><text x="${L - 6}" y="${y + 4}" font-size="10" text-anchor="end" fill="#65738B">${nf(val / 1000, 0)} k</text>`; }
+    g += `<line x1="${L}" x2="${W - Rr}" y1="${Y(0)}" y2="${Y(0)}" stroke="#0B1F44" stroke-width="1.2"/>`;
+    for (let i = 0; i <= 25; i += 5) g += `<text x="${X(i)}" y="${H - 10}" font-size="10" text-anchor="middle" fill="#65738B">${i}</text>`;
+    const path = (arr, start) => [start, ...arr].map((val, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(val).toFixed(1)}`).join('');
+    g += `<path d="${path(b, -R.totalSinBat)}" fill="none" stroke="#2E5BFF" stroke-width="2" stroke-dasharray="5 4"/>`;
+    g += `<path d="${path(a, -R.total)}" fill="none" stroke="#FF4FA3" stroke-width="2.6"/>`;
+    g += `<text x="${W - Rr}" y="${H - 1}" font-size="10" text-anchor="end" fill="#65738B">años</text>`;
+    g += `<g font-size="10" fill="#3E4D66"><rect x="${L + 6}" y="${T + 2}" width="14" height="3" fill="#FF4FA3"/><text x="${L + 24}" y="${T + 7}">Con baterías</text><rect x="${L + 100}" y="${T + 2}" width="14" height="3" fill="#2E5BFF"/><text x="${L + 118}" y="${T + 7}">Sin baterías</text></g>`;
+    return g + '</svg>';
+  }
+  function diagram() {
+    const m = R.m;
+    return `<svg viewBox="0 0 640 170" class="au-svg" role="img" aria-label="Diagrama del sistema">
+      <defs><marker id="au-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B1F44"/></marker></defs>
+      <g font-family="Inter, system-ui, sans-serif" font-size="11">
+      <rect x="8" y="40" width="150" height="80" rx="12" fill="#FFF0F7" stroke="#FF4FA3"/><text x="83" y="68" text-anchor="middle" font-weight="800" fill="#0B1F44">Arreglo FV</text>
+      <text x="83" y="86" text-anchor="middle" fill="#3E4D66">${R.np} × ${R.ns} módulos</text><text x="83" y="102" text-anchor="middle" fill="#3E4D66">${nf(R.kWp, 2)} kWp · ${nf(R.arr.Vmp, 0)} V</text>
+      <rect x="240" y="40" width="160" height="80" rx="12" fill="#EEF2FF" stroke="#2E5BFF"/><text x="320" y="68" text-anchor="middle" font-weight="800" fill="#0B1F44">Inversor híbrido</text>
+      <text x="320" y="86" text-anchor="middle" fill="#3E4D66">${INV.modelo}</text><text x="320" y="102" text-anchor="middle" fill="#3E4D66">${nf(INV.Pac / 1000, 0)} kW CA · ${INV.nMppt} MPPT</text>
+      <rect x="480" y="8" width="150" height="58" rx="12" fill="#F6F8FC" stroke="#0B1F44"/><text x="555" y="32" text-anchor="middle" font-weight="800" fill="#0B1F44">Cargas del aula</text><text x="555" y="50" text-anchor="middle" fill="#3E4D66">${nf(R.dem, 0)} W instalados</text>
+      <rect x="480" y="98" width="150" height="58" rx="12" fill="#F6F8FC" stroke="#0B1F44"/><text x="555" y="122" text-anchor="middle" font-weight="800" fill="#0B1F44">Red CFE</text><text x="555" y="140" text-anchor="middle" fill="#3E4D66">Medición neta</text>
+      <rect x="250" y="138" width="140" height="28" rx="8" fill="#E1F5EC" stroke="#146C4B"/><text x="320" y="156" text-anchor="middle" font-weight="700" fill="#146C4B">Baterías ${nf(R.usable, 0)} kWh</text>
+      <path d="M158 80H236" stroke="#0B1F44" stroke-width="1.6" marker-end="url(#au-ar)"/><path d="M400 70L476 40" stroke="#0B1F44" stroke-width="1.6" marker-end="url(#au-ar)"/>
+      <path d="M400 92L476 124" stroke="#0B1F44" stroke-width="1.6" marker-end="url(#au-ar)"/><path d="M320 120V136" stroke="#146C4B" stroke-width="1.6" marker-end="url(#au-ar)"/>
+      <text x="197" y="74" text-anchor="middle" fill="#65738B" font-size="10">CD</text><text x="440" y="48" fill="#65738B" font-size="10">CA</text></g></svg>`;
+  }
+
+  /* ---------- Render de la interfaz ---------- */
+  const anios = (x) => Number.isFinite(x) ? nf(x, 1) + ' años' : 'más de 25 años';
+  const checkList = (arr) => arr.map((c) => `<li class="${c.s}"><span class="ic">${c.s === 'ok' ? '✓' : c.s === 'warn' ? '!' : '✕'}</span><div><b>${c.t}</b><small>${c.d}</small></div><span class="val">${c.val}</span></li>`).join('');
+  const dl = (rows) => `<dl class="cot-spec au-dl">${rows.map(([k, val]) => `<dt>${k}</dt><dd>${val}</dd>`).join('')}</dl>`;
+  function render() {
+    const kpi = (k, val, h) => `<div class="cot-kpi"><div class="k">${k}</div><div class="v">${val}</div><div class="h">${h}</div></div>`;
+    $('au-kpis').innerHTML = [
+      kpi('Consumo anual', `${nf(R.anual, 0)} kWh`, `${nf(R.dDay, 1)} kWh por día de clase`),
+      kpi('Sistema fotovoltaico', `${nf(R.kWp, 2)} kWp`, `${R.N} módulos ${R.m.marca} ${R.m.W} W`),
+      kpi('Respaldo', `${nf(R.usable, 0)} kWh`, `${nf(R.autH, 1)} h para cargas críticas`),
+      kpi('Recuperación', anios(R.pb), `Inversión ${money(R.total, 0)}`),
+    ].join('');
+    $('au-chart-eq').innerHTML = barsH(R.inv.map((e) => ({ l: e.n, v: e.q * e.w * e.h / 1000, c: e.r ? '#FF4FA3' : '#1D3A78' })), 'kWh') + '<p class="cot-small">Rosa: cargas con respaldo de baterías.</p>';
+    $('au-array').innerHTML = dl([
+      ['Potencia requerida', `${nf(R.kWpReq, 2)} kWp`],
+      ['Módulo', `${R.m.marca} ${R.m.modelo} · ${R.m.W} W`],
+      ['Configuración', `${R.np} cadena(s) × ${R.ns} módulos en serie = ${R.N} módulos`],
+      ['Potencia del arreglo', `${nf(R.arr.P, 0)} Wp`],
+      ['Voltaje de circuito abierto (Voc)', `${nf(R.arr.Voc, 1)} V`],
+      ['Voltaje de máxima potencia (Vmp)', `${nf(R.arr.Vmp, 1)} V`],
+      ['Corriente de cortocircuito (Isc)', `${nf(R.arr.Isc, 2)} A`],
+      ['Corriente de máxima potencia (Imp)', `${nf(R.arr.Imp, 2)} A`],
+      ['Generación anual', `${nf(R.genAnual, 0)} kWh (${nf(R.genAnual / R.anual * 100, 0)} % del consumo)`],
+      ['Superficie de módulos', `${nf(R.N * R.m.L * R.m.A, 1)} m²`],
+    ]);
+    $('au-diagram').innerHTML = diagram();
+    $('au-chart-month').innerHTML = barsMonth(R.mesGen, R.mesCons) + '<p class="cot-small">Perfil estacional de Culiacán escalado a las horas solares pico de la ubicación elegida. La generación de vacaciones se acredita con medición neta y compensa los meses de mayor consumo.</p>';
+    $('au-inv-spec').innerHTML = `<p class="au-lead">${INV.tipo}. Integra seguimiento de máxima potencia, conexión a la red y gestión de baterías en un solo equipo.</p>` + dl([
+      ['Marca y modelo', `${INV.marca} ${INV.modelo}`], ['Potencia nominal CA', `${nf(INV.Pac, 0)} W · ${INV.Vac}`], ['Voltaje máximo de entrada', `${INV.Vmax} V`],
+      ['Rango MPPT', `${INV.mpptMin}–${INV.mpptMax} V`], ['Voltaje de arranque', `${INV.Vstart} V`], ['Seguidores MPPT', `${INV.nMppt} (1 entrada c/u)`],
+      ['Corriente máx. por MPPT', `${INV.Impp} A`], ['Cortocircuito máx.', `${INV.Isc} A`], ['Potencia FV máx. recomendada', `${nf(INV.PpvMax, 0)} Wp`],
+      ['Eficiencia máxima', `${INV.eff} %`], ['Baterías compatibles', `Huawei LUNA2000 · ${INV.batV}`], ['Precio', `${money(INV.precio)} IVA incluido`],
+    ]);
+    $('au-inv-checks').innerHTML = checkList(R.invChecks);
+    $('au-bat-spec').innerHTML = dl([
+      ['Configuración', `${R.nPwr} × ${PWR.modelo} + ${R.nBat} × ${BAT.modelo}`],
+      ['Conexión', 'Módulos apilados sobre el módulo de potencia; cada módulo tiene optimizador propio y el conjunto entrega al inversor un bus de CD de 350–560 V'],
+      ['Química', 'Litio ferrofosfato (LiFePO4)'], ['Capacidad útil', `${nf(R.usable, 1)} kWh (${BAT.dod} % de profundidad de descarga)`],
+      ['Potencia de descarga', `${nf(Math.min(R.pDis, INV.batDis), 0)} W`],
+    ]);
+    $('au-bat-res').innerHTML = `<div class="au-big"><div><span>Autonomía para cargas críticas</span><b>${nf(R.autH, 1)} h</b></div><div><span>Equivale a</span><b>${nf(R.autD, 1)} días de clase</b></div></div>
+      <p class="cot-small">Cargas críticas: ${R.inv.filter((e) => e.r).map((e) => esc(e.n)).join(', ') || 'ninguna'} (${nf(R.demR, 0)} W, ${nf(R.dDayR, 2)} kWh/día).</p>`;
+    $('au-bat-checks').innerHTML = checkList(R.batChecks);
+    $('au-budget').innerHTML = `<table class="au-table au-budget"><thead><tr><th>Concepto</th><th class="num">Cant.</th><th class="num">Precio unitario</th><th class="num">Importe</th></tr></thead><tbody>${R.lines.map((l) => `<tr><td><b>${l.c}</b><small>${esc(l.d)}</small></td><td class="num">${l.q}</td><td class="num">${money(l.pu)}</td><td class="num">${money(l.t)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3">Inversión total (IVA incluido)</td><td class="num">${money(R.total)}</td></tr></tfoot></table>`;
+    $('au-econ').innerHTML = `<div class="au-big"><div><span>Ahorro el primer año</span><b>${money(R.ahorro1, 0)}</b></div><div><span>Recuperación de la inversión</span><b>${anios(R.pb)}</b></div></div>` + dl([
+      ['Energía que deja de comprarse', `${nf(R.enerUtil, 0)} kWh/año`], ['Recuperación sin baterías', anios(R.pbSB)],
+      ['Flujo acumulado a 25 años', money(R.flujo[24], 0)], ['Costo por watt instalado', `${money(R.total / (R.kWp * 1000))}/W`],
+    ]);
+    $('au-chart-cash').innerHTML = lineCash(R.flujo, R.flujoSB) + '<p class="cot-small">Flujo de efectivo acumulado (MXN). El cruce con el eje indica el año en que el sistema se paga solo.</p>';
+    $('au-cat').innerHTML = catalogoTabla(true);
+  }
+  function catalogoTabla(withAll) {
+    const m = R.m;
+    const rows = [
+      { c: 'Módulo FV', mm: `${m.marca} ${m.modelo}`, sp: `${m.W} W · Voc ${m.Voc} V · Isc ${m.Isc} A · ${nf(m.ef, 1)} % · ${nf(m.L * 1000, 0)}×${nf(m.A * 1000, 0)} mm`, pr: `${money(m.pallet)} + IVA (pallet de ${m.pzas} pzas; ${money(m.pallet / m.pzas)} c/u)`, pv: 'SYSCOM', url: LINK_SYSCOM_MOD[m.id] || SYSCOM_CAT, f: '1 de diciembre de 2026' },
+      { c: 'Inversor híbrido', mm: `${INV.marca} ${INV.modelo}`, sp: `${nf(INV.Pac, 0)} W CA · ${INV.mpptMin}–${INV.mpptMax} V MPPT · Vmáx ${INV.Vmax} V`, pr: `${money(INV.precio)} IVA incl.`, pv: INV.proveedor, url: INV.url, f: FECHA_CONSULTA },
+      { c: 'Módulo de potencia', mm: `${PWR.marca} ${PWR.modelo}`, sp: PWR.desc, pr: `${money(PWR.precio)} IVA incl.`, pv: PWR.proveedor, url: PWR.url, f: FECHA_CONSULTA },
+      { c: 'Batería', mm: `${BAT.marca} ${BAT.modelo}`, sp: '5 kWh útiles · LiFePO4 · 100 % DoD', pr: `${money(BAT.precio)} (${BAT.nota})`, pv: BAT.proveedor, url: BAT.url, f: FECHA_CONSULTA },
+    ];
+    let html = `<table class="au-table au-cat"><thead><tr><th>Componente</th><th>Marca y modelo</th><th>Especificaciones</th><th>Precio</th><th>Proveedor</th><th>Consulta</th></tr></thead><tbody>`;
+    html += rows.map((r) => `<tr><td><b>${r.c}</b></td><td>${esc(r.mm)}</td><td>${esc(r.sp)}</td><td>${r.pr}</td><td><a href="${r.url}" target="_blank" rel="noopener">${esc(r.pv)}</a></td><td>${r.f}</td></tr>`).join('');
+    html += '</tbody></table>';
+    if (withAll) {
+      html += `<h3 class="au-h3 au-mt">Comparativa de módulos para este caso</h3><table class="au-table"><thead><tr><th>Módulo</th><th class="num">Módulos</th><th class="num">kWp</th><th class="num">Costo módulos</th><th></th></tr></thead><tbody>` +
+        R.opts.map((o) => `<tr><td>${o.m.marca} ${o.m.W} W · ${o.m.modelo}</td><td class="num">${o.N}</td><td class="num">${nf(o.N * o.m.W / 1000, 2)}</td><td class="num">${money(o.costo * (1 + IVA))}</td><td>${o === R.bestOpt ? '<span class="au-pill">Mejor valor</span>' : ''}</td></tr>`).join('') + '</tbody></table>';
+    }
+    return html;
+  }
+
+  /* ---------- Reporte técnico-comercial ---------- */
+  const hoy = new Date();
+  const fechaTxt = hoy.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+  function page(n, title, body, sub = 'Propuesta técnico-comercial · Aula') {
+    return `<div class="rp-page"><div class="rp-h"><div class="rp-brand"><img src="assets/solarquote-logo.png" alt=""><div><b>Go Solar</b><small>${AUTOR.matricula}</small></div></div><span>${sub}</span></div>
+      <div class="rp-body"><h2 class="rp-title"><span>${String(n).padStart(2, '0')}</span>${title}</h2>${body}</div>
+      <div class="rp-f"><span>Go Solar · ${AUTOR.nombre} · ${AUTOR.matricula}</span><span>Página ${n + 1}</span></div></div>`;
+  }
+  function buildReport() {
+    calc();
+    const m = R.m;
+    const okAll = R.invChecks.every((c) => c.s !== 'bad') && R.batChecks.every((c) => c.s !== 'bad');
+    const cover = `<div class="rp-page rp-cover">
+      <div class="rp-cover-top"><img src="assets/solarquote-logo.png" alt=""><div><b>Go Solar</b><small>${AUTOR.matricula}</small></div></div>
+      <div class="rp-cover-main"><div class="rp-kicker">Propuesta técnico-comercial</div><h1>Sistema fotovoltaico con respaldo de baterías para un aula</h1>
+        <p>Caso de estudio: aula de secundaria para 40 alumnos · ${esc(R.city.n)}</p>
+        <div class="rp-cover-kpis"><div><b>${nf(R.kWp, 2)} kWp</b><span>Potencia fotovoltaica</span></div><div><b>${nf(R.usable, 0)} kWh</b><span>Almacenamiento</span></div><div><b>${money(R.total, 0)}</b><span>Inversión total</span></div><div><b>${anios(R.pb)}</b><span>Recuperación</span></div></div></div>
+      <div class="rp-cover-foot"><div><small>Elaboró</small><b>${AUTOR.nombre}</b><span>Matrícula ${AUTOR.matricula} · Grupo ${AUTOR.grupo}</span></div><div><small>Fecha</small><b>${fechaTxt}</b><span>TE1020 · Análisis de circuitos eléctricos</span></div></div>
+    </div>`;
+    const p1 = page(1, 'Resumen ejecutivo', `
+      <p class="rp-lead">Proponemos instalar <b>${R.N} paneles solares de ${m.W} W</b> (${nf(R.kWp, 2)} kWp) en la azotea del aula, conectados a un <b>inversor híbrido ${INV.marca} de 5 kW</b> y a <b>${nf(R.usable, 0)} kWh de baterías de litio</b>. El sistema produce cerca de <b>${nf(R.genAnual, 0)} kWh al año</b>, equivalente al ${nf(Math.min(R.genAnual / R.anual, 9.99) * 100, 0)} % del consumo del aula, y mantiene encendidas la iluminación, el proyector, la computadora y la red Wi-Fi durante <b>${nf(R.autH, 1)} horas</b> si se interrumpe el suministro de CFE.</p>
+      <div class="rp-kpis"><div><span>Consumo anual del aula</span><b>${nf(R.anual, 0)} kWh</b></div><div><span>Generación anual</span><b>${nf(R.genAnual, 0)} kWh</b></div><div><span>Ahorro el primer año</span><b>${money(R.ahorro1, 0)}</b></div><div><span>Se paga solo en</span><b>${anios(R.pb)}</b></div></div>
+      <h3>¿Qué obtiene la escuela?</h3>
+      <ul class="rp-list"><li><b>Menor gasto en electricidad:</b> la energía solar sustituye ${nf(R.enerUtil, 0)} kWh que hoy se compran a CFE cada año.</li>
+      <li><b>Clases sin interrupciones:</b> si falla la red, las cargas críticas siguen funcionando con las baterías.</li>
+      <li><b>Equipos comerciales con garantía de fabricante</b> y compatibilidad eléctrica verificada (sección 04).</li>
+      <li><b>Inversión recuperable:</b> el sistema se paga en ${anios(R.pb)} y, sin baterías, en ${anios(R.pbSB)}; los módulos tienen una vida útil de 25 años o más.</li></ul>
+      <h3>¿En qué se invierte?</h3>${barsH(R.lines.map((l) => ({ l: l.c, v: l.t / 1000, c: /bater/i.test(l.c) ? '#FF4FA3' : /Módulo|Inversor/.test(l.c) ? '#1D3A78' : '#2E5BFF' })), 'mil MXN')}
+            <div class="rp-callout ${okAll ? 'ok' : 'bad'}">${okAll ? 'Todos los componentes son eléctricamente compatibles entre sí.' : 'Hay verificaciones que no se cumplen; revise la sección 04 antes de comprar.'}</div>`);
+    const p2 = page(2, 'Análisis del consumo eléctrico del aula', `
+      <p>El consumo se calculó a partir del inventario de equipos: <b>energía diaria = cantidad × potencia × horas de uso</b>. El aula opera ${R.days} días de clase al año.</p>
+      <table class="rp-table"><thead><tr><th>Equipo</th><th class="num">Cant.</th><th class="num">Potencia (W)</th><th class="num">Horas/día</th><th class="num">Demanda (W)</th><th class="num">kWh/día</th><th>Respaldo</th></tr></thead><tbody>
+      ${R.inv.map((e) => `<tr><td>${esc(e.n)}</td><td class="num">${e.q}</td><td class="num">${nf(e.w, 0)}</td><td class="num">${nf(e.h, 1)}</td><td class="num">${nf(e.q * e.w, 0)}</td><td class="num">${nf(e.q * e.w * e.h / 1000, 2)}</td><td>${e.r ? 'Sí' : 'No'}</td></tr>`).join('')}
+      </tbody><tfoot><tr><td colspan="4">Total</td><td class="num">${nf(R.dem, 0)}</td><td class="num">${nf(R.dDay, 2)}</td><td></td></tr></tfoot></table>
+      <div class="rp-kpis rp-kpis3"><div><span>Demanda máxima</span><b>${nf(R.dem / 1000, 2)} kW</b></div><div><span>Energía por día de clase</span><b>${nf(R.dDay, 2)} kWh</b></div><div><span>Consumo anual</span><b>${nf(R.anual, 0)} kWh</b></div></div>
+      <h3>Energía diaria por equipo</h3>${barsH(R.inv.map((e) => ({ l: e.n, v: e.q * e.w * e.h / 1000, c: e.r ? '#FF4FA3' : '#1D3A78' })), 'kWh')}
+      <p class="rp-note">Los minisplits representan ${nf(R.inv.filter((e) => /minisplit/i.test(e.n)).reduce((a, e) => a + e.q * e.w * e.h / 1000, 0) / R.dDay * 100, 0)} % del consumo: son la principal oportunidad de ahorro. En rosa, las cargas con respaldo de baterías.</p>`);
+    const p3 = page(3, 'Sistema fotovoltaico recomendado', `
+      <p>El sistema es <b>interconectado a la red con respaldo de baterías</b>: durante el día los paneles alimentan el aula, los excedentes se envían a la red de CFE mediante medición neta y las baterías se mantienen cargadas para cubrir apagones.</p>
+      ${diagram()}
+      <h3>Dimensionamiento</h3>
+      <table class="rp-table rp-kv"><tbody>
+        <tr><td>Horas solares pico (${esc(R.city.n)})</td><td>${nf(R.hsp, 2)} h/día</td></tr>
+        <tr><td>Potencia requerida = consumo anual × ${nf(R.cov * 100, 0)} % ÷ (HSP × PR × 365)</td><td>${nf(R.anual * R.cov, 0)} ÷ (${nf(R.hsp, 2)} × ${nf(R.pr, 2)} × 365) = ${nf(R.kWpReq, 2)} kWp</td></tr>
+        <tr><td>Número de módulos = potencia requerida ÷ potencia del módulo</td><td>${nf(R.kWpReq * 1000, 0)} W ÷ ${m.W} W → ${R.N} módulos</td></tr>
+        <tr><td>Configuración eléctrica</td><td>${R.np} cadena(s) en paralelo × ${R.ns} módulos en serie</td></tr>
+        <tr><td>Voltaje del arreglo (serie suma voltajes): Voc · Vmp</td><td>${nf(R.arr.Voc, 1)} V · ${nf(R.arr.Vmp, 1)} V</td></tr>
+        <tr><td>Corriente del arreglo (paralelo suma corrientes): Isc · Imp</td><td>${nf(R.arr.Isc, 2)} A · ${nf(R.arr.Imp, 2)} A</td></tr>
+        <tr><td>Potencia del arreglo P = V × I</td><td>${nf(R.arr.Vmp, 1)} V × ${nf(R.arr.Imp, 2)} A ≈ ${nf(R.arr.Vmp * R.arr.Imp, 0)} W</td></tr>
+        <tr><td>Banco de baterías</td><td>${R.nPwr} módulo de potencia + ${R.nBat} batería(s) de 5 kWh = ${nf(R.usable, 0)} kWh útiles</td></tr>
+      </tbody></table>
+      <h3>Generación mensual contra consumo (kWh)</h3>${barsMonth(R.mesGen, R.mesCons)}`);
+    const p4 = page(4, 'Especificaciones y verificación eléctrica', `
+      <table class="rp-table"><thead><tr><th>Componente</th><th>Especificaciones técnicas</th></tr></thead><tbody>
+        <tr><td><b>Módulo FV</b><br>${m.marca} ${m.modelo}</td><td>${m.W} W · ${m.tec} · eficiencia ${nf(m.ef, 1)} % · Voc ${m.Voc} V · Isc ${m.Isc} A · Vmp ${m.Vmp} V · Imp ${m.Imp} A · ${nf(m.L * 1000, 0)} × ${nf(m.A * 1000, 0)} mm</td></tr>
+        <tr><td><b>Inversor híbrido</b><br>${INV.marca} ${INV.modelo}</td><td>${nf(INV.Pac, 0)} W CA, ${INV.Vac} · Vmáx entrada ${INV.Vmax} V · MPPT ${INV.mpptMin}–${INV.mpptMax} V · ${INV.nMppt} MPPT · ${INV.Impp} A por MPPT (cortocircuito ${INV.Isc} A) · FV máx. ${nf(INV.PpvMax, 0)} Wp · eficiencia ${INV.eff} % · baterías ${INV.batV}</td></tr>
+        <tr><td><b>Almacenamiento</b><br>${PWR.marca} ${PWR.modelo} + ${BAT.modelo}</td><td>LiFePO4 · 5 kWh útiles por módulo · ${BAT.dod} % de profundidad de descarga · escalable de 5 a 30 kWh · descarga de 2.5 kW (1 módulo) o 5 kW (2–3 módulos)</td></tr>
+      </tbody></table>
+      <h3>Verificación de compatibilidad del inversor</h3>
+      <table class="rp-table rp-checks"><tbody>${R.invChecks.map((c) => `<tr class="${c.s}"><td class="st">${c.s === 'ok' ? '✓' : c.s === 'warn' ? '!' : '✕'}</td><td><b>${c.t}</b><br><small>${c.d}</small></td><td class="num">${c.val}</td></tr>`).join('')}</tbody></table>
+      <h3>Verificación del banco de baterías</h3>
+      <table class="rp-table rp-checks"><tbody>${R.batChecks.map((c) => `<tr class="${c.s}"><td class="st">${c.s === 'ok' ? '✓' : c.s === 'warn' ? '!' : '✕'}</td><td><b>${c.t}</b><br><small>${c.d}</small></td><td class="num">${c.val}</td></tr>`).join('')}</tbody></table>
+      <p class="rp-note">Autonomía = capacidad útil × eficiencia ÷ demanda crítica = ${nf(R.usable, 1)} kWh × ${R.etab} ÷ ${nf(R.demR / 1000, 3)} kW = <b>${nf(R.autH, 1)} h</b> (${nf(R.autD, 1)} días de clase).</p>`);
+    const p5 = page(5, 'Presupuesto, ahorro y recuperación', `
+      <table class="rp-table"><thead><tr><th>Concepto</th><th class="num">Cant.</th><th class="num">Precio unitario</th><th class="num">Importe</th></tr></thead><tbody>
+      ${R.lines.map((l) => `<tr><td><b>${l.c}</b><br><small>${esc(l.d)} · ${l.src}</small></td><td class="num">${l.q}</td><td class="num">${money(l.pu)}</td><td class="num">${money(l.t)}</td></tr>`).join('')}
+      </tbody><tfoot><tr><td colspan="3">Inversión total (IVA incluido)</td><td class="num">${money(R.total)}</td></tr></tfoot></table>
+      <div class="rp-kpis"><div><span>Costo de la electricidad</span><b>${money(R.price)}/kWh</b></div><div><span>Ahorro el primer año</span><b>${money(R.ahorro1, 0)}</b></div><div><span>Recuperación con baterías</span><b>${anios(R.pb)}</b></div><div><span>Recuperación sin baterías</span><b>${anios(R.pbSB)}</b></div></div>
+      <h3>Flujo de efectivo acumulado (MXN)</h3>${lineCash(R.flujo, R.flujoSB)}
+      <p class="rp-note">Ahorro anual = energía solar aprovechada × costo de la electricidad = ${nf(R.enerUtil, 0)} kWh × ${money(R.price)} = ${money(R.ahorro1, 0)}. Se considera una degradación de ${nf(R.deg * 100, 1)} % anual de los módulos y un incremento de tarifa de ${nf(R.escal * 100, 1)} % anual. Las baterías aportan continuidad de servicio y alargan la recuperación; sin ellas el sistema se paga en ${anios(R.pbSB)}.</p>`);
+    const p6 = page(6, 'Anexos, referencias, supuestos y limitaciones', `
+      <h3>Catálogo de componentes</h3>${catalogoTabla(false)}
+      <h3>Referencias técnicas</h3>
+      <ol class="rp-refs">
+        <li>Huawei FusionSolar. Ficha técnica de inversores residenciales SUN2000-L1. ${INV.ficha}</li>
+        <li>Huawei FusionSolar. Ficha técnica LUNA2000-5/10/15-S0. ${BAT.ficha}</li>
+        <li>Fichas técnicas de los módulos ${m.marca} ${m.modelo} (fabricante y SYSCOM). ${LINK_SYSCOM_MOD[m.id] || SYSCOM_CAT}</li>
+        <li>Recurso solar por ubicación (datos NASA POWER): profilesolar.com/countries/MX/</li>
+        <li>Rango de costos de instalación residencial en México 2026: https://laverdadnoticias.com/futuro-ahora/tecnologia-verde/paneles-solares-precio-ahorro (consultado el 1 de diciembre de 2026).</li>
+      </ol>
+      <h3>Supuestos</h3>
+      <ul class="rp-list rp-small">
+        <li>El aula y su inventario de equipos son un caso de estudio representativo; el consumo real debe medirse en sitio.</li>
+        <li>Horas solares pico promedio anual de ${nf(R.hsp, 2)} h/día y perfil estacional de ${esc(R.city.n)}; factor de desempeño de ${nf(R.pr, 2)} (temperatura, cableado, inversor y suciedad).</li>
+        <li>Distribución mensual de la generación con el perfil estacional de Culiacán, escalado a las horas solares pico de la ubicación.</li>
+        <li>Precio de los módulos proporcional al pallet de SYSCOM (${m.pzas} piezas): Go Solar compra por pallet y factura por módulo instalado.</li>
+        <li>Coeficiente de temperatura del voltaje de ${BETA_VOC} %/°C, temperatura de celda entre ${R.tmin} °C y ${R.tmax} °C.</li>
+        <li>Costo de la electricidad de ${money(R.price)}/kWh con IVA, editable según el recibo de la escuela; medición neta con CFE para compensar excedentes.</li>
+        <li>Estructura, cableado, protecciones e instalación: ${money(R.bosK, 0)} por kWp. Precios de equipos consultados en las fechas indicadas, sujetos a cambio.</li>
+      </ul>
+      <h3>Limitaciones</h3>
+      <ul class="rp-list rp-small">
+        <li>Es un dimensionamiento y una cotización preliminar, no un proyecto ejecutivo autorizado para construcción.</li>
+        <li>No incluye análisis estructural de la azotea, sombras detalladas, trámites ante CFE ni cálculo de protecciones según la NOM-001-SEDE.</li>
+        <li>Con módulos de corriente alta, el inversor limita la corriente a ${INV.Impp} A por MPPT; las pérdidas por recorte se presentan solo en horas de irradiancia máxima.</li>
+        <li>El ahorro no considera cargos fijos, demanda facturable ni cambios de tarifa de CFE.</li>
+      </ul>
+      <div class="rp-sign"><div><b>${AUTOR.nombre}</b><span>Responsable del desarrollo · ${AUTOR.matricula} · ${AUTOR.grupo}</span></div><div><b>Go Solar</b><span>Ingeniería para soluciones fotovoltaicas</span></div></div>`);
+    $('gs-report').innerHTML = cover + p1 + p2 + p3 + p4 + p5 + p6;
+  }
+  $('au-report').addEventListener('click', () => { buildReport(); RP.show(); });
+  $('rep-print').addEventListener('click', () => {
+    document.body.classList.add('gs-printing');
+    const done = () => { document.body.classList.remove('gs-printing'); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    try { window.print(); } catch (e) { done(); }
+    setTimeout(() => { if (!window.matchMedia('print').matches) done(); }, 1500);
+  });
+
+  renderInv(); calc();
+  if (location.hash === '#aula') { A.show(); }
+  window.GS_AULA = { calc: () => R, buildReport };
+
+  /* ---------- API de reporte compartida con el cotizador ---------- */
+  function lineMulti(series, opts = {}) {
+    const W = 640, H = 250, L = 64, B = 28, T = 16, Rr = 12, w = W - L - Rr, h = H - T - B, n = series[0].v.length - 1;
+    const all = series.flatMap((s) => s.v).concat([0]), mx = Math.max(...all), mn = Math.min(...all), span = (mx - mn) || 1;
+    const X = (i) => L + w * i / n, Y = (val) => T + h * (mx - val) / span;
+    let g = `<svg viewBox="0 0 ${W} ${H}" class="au-svg" role="img">`;
+    for (let k = 0; k <= 4; k++) { const val = mx - span * k / 4, y = Y(val); g += `<line x1="${L}" x2="${W - Rr}" y1="${y}" y2="${y}" stroke="#E5EAF2"/><text x="${L - 6}" y="${y + 4}" font-size="10" text-anchor="end" fill="#65738B">${nf(val / 1000, 0)} k</text>`; }
+    g += `<line x1="${L}" x2="${W - Rr}" y1="${Y(0)}" y2="${Y(0)}" stroke="#0B1F44" stroke-width="1.2"/>`;
+    for (let i = 0; i <= n; i += 5) g += `<text x="${X(i)}" y="${H - 10}" font-size="10" text-anchor="middle" fill="#65738B">${i}</text>`;
+    series.forEach((s) => { g += `<path d="${s.v.map((val, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(val).toFixed(1)}`).join('')}" fill="none" stroke="${s.c}" stroke-width="${s.dash ? 2 : 2.6}" ${s.dash ? 'stroke-dasharray="5 4"' : ''}/>`; });
+    g += `<text x="${W - Rr}" y="${H - 1}" font-size="10" text-anchor="end" fill="#65738B">${opts.x || 'años'}</text><g font-size="10" fill="#3E4D66">`;
+    series.forEach((s, i) => { g += `<rect x="${L + 6 + i * 150}" y="${T + 2}" width="14" height="3" fill="${s.c}"/><text x="${L + 24 + i * 150}" y="${T + 7}">${esc(s.l)}</text>`; });
+    return g + '</g></svg>';
+  }
+  function coverPage(o) {
+    return `<div class="rp-page rp-cover">
+      <div class="rp-cover-top"><img src="assets/solarquote-logo.png" alt=""><div><b>Go Solar</b><small>${AUTOR.matricula}</small></div></div>
+      <div class="rp-cover-main"><div class="rp-kicker">${o.kicker || 'Propuesta técnico-comercial'}</div><h1>${o.title}</h1><p>${o.sub}</p>
+        <div class="rp-cover-kpis">${o.kpis.map(([val, l]) => `<div><b>${val}</b><span>${l}</span></div>`).join('')}</div></div>
+      <div class="rp-cover-foot"><div><small>${o.clientLabel || 'Elaboró'}</small><b>${o.client || AUTOR.nombre}</b><span>${o.clientSub || `Matrícula ${AUTOR.matricula} · Grupo ${AUTOR.grupo}`}</span></div><div><small>Fecha</small><b>${fechaTxt}</b><span>${o.footRight || 'Go Solar · Ingeniería fotovoltaica'}</span></div></div>
+    </div>`;
+  }
+  window.GS_REP = { page, cover: coverPage, barsH, lineMulti, esc, autor: AUTOR, fecha: fechaTxt,
+    open(html) { $('gs-report').innerHTML = html; RP.show(); } };
 })();
 
 /* Simulador de celdas solares dentro de la misma página (Shadow DOM) */
